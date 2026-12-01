@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compendium · Frostmoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/compendium.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/compendium.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Frostmoon</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="compendium.html" aria-current="page">Compendium</a>
+    <a href="roster.html">Roster</a>
+    <a href="character.html">Sheet</a>
+    <a href="login.html" data-auth-link>Log in</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Compendium</h1>
+    <p>Every rule, role, race, profession, skill and ability tag from the Frostmoon Guide Book. Select any card to open its full entry.</p>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Search the compendium" aria-label="Search the compendium">
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="rules" aria-pressed="false">Rules</button>
+      <button type="button" data-filter="roles" aria-pressed="false">Roles</button>
+      <button type="button" data-filter="races" aria-pressed="false">Races</button>
+      <button type="button" data-filter="life" aria-pressed="false">Life Professions</button>
+      <button type="button" data-filter="skills" aria-pressed="false">Skills</button>
+      <button type="button" data-filter="tags" aria-pressed="false">Tags</button>
+    </div>
+    <p class="count" id="count" role="status"></p>
+  </div>
+
+  <!-- ===== Rules ===== -->
+  <section class="category" id="rules">
+    <h2>Rules</h2>
+    <div class="cards">
+      <article class="entry" data-meta="Six stats, 30 points">
+        <h3>Stats and saving throws</h3>
+        <p class="brief">Six stats from 0 to 10 with 30 points to spend.</p>
+        <p class="full">The modifier is the stat minus 5, so a 5 is +0 and a 10 is +5. A saving throw is a d20 plus the stat’s modifier, and it must meet or exceed the Difficulty Class (DC). Strength covers being knocked back, shoved or crushed. Dexterity covers spread attacks and being tripped. Constitution covers poisons and physical alterations. Wisdom covers mind-altering effects and illusions. Intelligence covers mind-altering effects and dispelling. Charisma covers social rolls and charm.</p>
+      </article>
+      <article class="entry" data-meta="25 + Con + 2 × Con mod">
+        <h3>Health Points</h3>
+        <p class="brief">Your HP pool, driven by Constitution.</p>
+        <p class="full">Health is 25 + Constitution + 2 × the Constitution modifier. Negative modifiers do not count. A Constitution of 7 gives 36 HP (25 + 7 + 4).</p>
+      </article>
+      <article class="entry" data-meta="Starts at 20">
+        <h3>Spell Points</h3>
+        <p class="brief">The pool every ability draws from.</p>
+        <p class="full">Both Magical and Non-Magical abilities spend Spell Points (SP). The maximum is 20 and none of the six stats change it. Elezen are the exception, with +2.</p>
+      </article>
+      <article class="entry" data-meta="Heavy 16 · Medium 12 · Light 10">
+        <h3>Armor and Armor Class</h3>
+        <p class="brief">The number enemies must meet or beat to hit you.</p>
+        <p class="full">Heavy armor is a fixed AC of 16, but limits Dexterity saving throws to +2. Medium armor is AC 12 plus your Dexterity modifier, up to 15. Light armor is AC 10 plus your Dexterity modifier, up to 15. Your Role Profession decides which armor you can wear.</p>
+      </article>
+      <article class="entry" data-meta="0 HP">
+        <h3>Undying Will and Losing Grip</h3>
+        <p class="brief">What happens when you reach 0 HP.</p>
+        <p class="full">At the start of each of your turns at 0 HP, roll a d20. A 10 or higher gives 1 Undying Will, and a 9 or lower gives 1 Losing Grip. At 3 Undying Will you stand up with 1 HP. At 3 Losing Grip you fall Unconscious until an ally helps. An ally can bring you back with the Medicine skill (DC 12, +1 per point of Losing Grip you have, returning you with HP equal to their Medicine bonus) or with a Heal ability (you always return, with half the HP the ability restored).</p>
+      </article>
+      <article class="entry" data-meta="d20">
+        <h3>Initiative and attacks</h3>
+        <p class="brief">Roll a d20, meet or exceed the target’s AC.</p>
+        <p class="full">Before combat, everyone rolls a d20 for Initiative, adding the Dexterity modifier and any racial bonuses, and the DM posts the turn order. To attack, roll a d20 plus your attacking modifier and meet or exceed the target’s AC. Weapon attacks use Strength or Dexterity, and magical attacks use Intelligence, Wisdom or Charisma. A hit deals 1d10 plus the modifier.</p>
+      </article>
+      <article class="entry" data-meta="DC 10 to 15">
+        <h3>Area attacks and saves</h3>
+        <p class="brief">Area abilities use a DC instead of an attack roll.</p>
+        <p class="full">The DC starts at 10 and rises with your attacking modifier, to a maximum of 15 (a +3 gives DC 13). Targets who fail take full damage and effects. A successful save halves the damage and ignores additional effects. The same applies when the DM asks you to save against an enemy attack.</p>
+      </article>
+      <article class="entry" data-meta="Natural 20 and 1">
+        <h3>Critical hits</h3>
+        <p class="brief">A natural 20 always succeeds, a natural 1 always fails.</p>
+        <p class="full">A critical attack deals the maximum of its dice plus your attack modifier twice (1d10 with +3 deals 16). A critical saving throw negates all damage and lets you pick one: save an ally who failed, gain +2 damage on your next successful attack, or force the target to make a DC 13 Wisdom save against Taunt or Berserk. On a natural 1 the DM may add a penalty to a failed attack, and a failed save takes maximum damage.</p>
+      </article>
+      <article class="entry" data-meta="Once per event each">
+        <h3>Second Wind and Lucid Dreaming</h3>
+        <p class="brief">Restore HP or SP during combat.</p>
+        <p class="full">Each can be used once per event as a bonus action by rolling a d10. Second Wind restores HP and is affected by your Constitution modifier. Lucid Dreaming restores SP and is affected by your attack modifier.</p>
+      </article>
+      <article class="entry" data-meta="Up to two, each with a weakness">
+        <h3>Resistances</h3>
+        <p class="brief">Elemental resistances and weaknesses.</p>
+        <p class="full">The elements are Fire, Water, Lightning, Earth, Ice, Wind, Light and Dark. Resistant takes 50% less damage of that element. Neutral takes damage as rolled. Weakness takes 50% more. Immune (two of the same resistance) reduces that damage to 1. Vulnerable (two of the same weakness) doubles it, and can only be taken with an Immunity. Each resistance needs a weakness. Immunity needs officer approval and must be justified by your character’s lore.</p>
+      </article>
+      <article class="entry" data-meta="100 + 100 per Charisma">
+        <h3>Social resource</h3>
+        <p class="brief">Favor or assets you can spend during events.</p>
+        <p class="full">Every character starts with 100, gaining 100 per point of Charisma, to a maximum of 1000. The DM or NPCs may accept it in exchange for information or to buy characters out of unfavorable situations, at the DM’s discretion.</p>
+      </article>
+      <article class="entry" data-meta="One at a time">
+        <h3>Quest Boons</h3>
+        <p class="brief">Single-use rewards from player-made quests.</p>
+        <p class="full">Earned by taking part in quests in the Discord’s Quest Board channel. You can hold only one at a time, and you choose which to keep and which to discard.</p>
+      </article>
+      <article class="entry" data-meta="1 SP elevates">
+        <h3>Elevating tags</h3>
+        <p class="brief">Spend extra SP in combat to strengthen a tag.</p>
+        <p class="full">Damage, Heal, Area of Effect and Shield can be Elevated on your turn by spending one additional Spell Point. The total can never exceed the 5 SP limit.</p>
+      </article>
+      <article class="entry" data-meta="Officer approval">
+        <h3>Custom tags</h3>
+        <p class="brief">Invent a tag for a unique effect.</p>
+        <p class="full">Custom tags are subject to inquiry from the officer team. They may be rejected or sent back for changes at any time, even after being accepted.</p>
+      </article>
+      <article class="entry" data-meta="Passive · officer approval">
+        <h3>Turn 0 Abilities</h3>
+        <p class="brief">Quick actions that trigger when combat starts.</p>
+        <p class="full">Effects cannot have dice, only activate when combat starts and last up to 3 turns, and can only target you. Any tags they use still spend SP. Examples: casting Reinforce on yourself (1 SP), or summoning a carbuncle (3 SP). All Turn 0 abilities need officer approval.</p>
+      </article>
+      <article class="entry" data-meta="Up to 10 SP · once per event">
+        <h3>Limit Breaks</h3>
+        <p class="brief">A freeform ultimate attack.</p>
+        <p class="full">A Limit Break is an ability of up to 10 SP that hits automatically and applies all its tags (Multi-Attack cannot be used). You still roll to see if it critically hits, and enemies still roll to critically fail against area effects. Lasting longer than 1 turn costs 1 extra SP, leaving 9 for other effects, and allows buffs of up to 3 turns. Afterward you drop into Undying Will, and it can only be used once per event. The officers may bend most rules for Limit Breaks.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Roles ===== -->
+  <section class="category" id="roles">
+    <h2>Role Professions</h2>
+    <p class="intro">Every role gives +2 to its stat and +1 to any stat you choose.</p>
+    <div class="cards">
+      <article class="entry" data-meta="Constitution · up to Heavy armor">
+        <h3>Frontline</h3>
+        <p class="brief">+2 Constitution. Reduces all damage taken by your Constitution modifier, to a minimum of 1. Paladins, Warriors, Dark Knights and Gunbreakers.</p>
+      </article>
+      <article class="entry" data-meta="Wisdom · Light armor">
+        <h3>Support</h3>
+        <p class="brief">+2 Wisdom. Gains +2 to all Heal and Shield rolls. White Mages, Scholars, Astrologians and Sages.</p>
+      </article>
+      <article class="entry" data-meta="Strength · up to Medium armor">
+        <h3>Martial</h3>
+        <p class="brief">+2 Strength. Once per turn, deals its attacking modifier as damage even if the attack fails. Dragoons, Ninjas, Samurai, Monks and Vipers.</p>
+      </article>
+      <article class="entry" data-meta="Dexterity · Light armor">
+        <h3>Agile</h3>
+        <p class="brief">+2 Dexterity. A successful attack gives a non-stacking +2 to the next attack roll. Bards, Dancers and Machinists.</p>
+      </article>
+      <article class="entry" data-meta="Intelligence · Light armor">
+        <h3>Magic</h3>
+        <p class="brief">+2 Intelligence. Chooses any element for the attack modifier on each attack, separate from the ability’s listed damage type. Black Mages, Summoners, Pictomancers and Red Mages.</p>
+      </article>
+      <article class="entry" data-meta="Charisma · Light armor">
+        <h3>Charmer</h3>
+        <p class="brief">+2 Charisma. Uses Charisma instead of Dexterity for Initiative, and instead of Wisdom for related saving throws. Social characters who debuff and bolster.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Races ===== -->
+  <section class="category" id="races">
+    <h2>Races</h2>
+    <p class="intro">Questions about applying a race to your character go in the RP Combat System channel.</p>
+    <div class="cards">
+      <article class="entry" data-meta="+1 any stat"><h3>Hyur</h3><p class="brief">+1 to any stat, and may take a third Life Profession.</p></article>
+      <article class="entry" data-meta="+2 Int, +2 Wis, +2 SP"><h3>Elezen</h3><p class="brief">+2 Intelligence and Wisdom, and +2 maximum Spell Points.</p></article>
+      <article class="entry" data-meta="+1 Dex"><h3>Miqo’te</h3><p class="brief">+1 Dexterity, +2 to a chosen Dexterity skill, and +1 to Initiative rolls.</p></article>
+      <article class="entry" data-meta="+2 Cha"><h3>Lalafell</h3><p class="brief">+2 Charisma, and +2 to a skill in the Charisma category.</p></article>
+      <article class="entry" data-meta="+1 Con"><h3>Roegadyn</h3><p class="brief">+1 Constitution. Once per battle, when reduced to 0 HP, regain 1d10 + Constitution modifier instead. This does not negate the effect of Limit Break.</p></article>
+      <article class="entry" data-meta="+1 Str"><h3>Au Ra</h3><p class="brief">+1 Strength, and regenerate 2 HP per turn while above 0 HP.</p></article>
+      <article class="entry" data-meta="+1 Ability slot"><h3>Viera</h3><p class="brief">+1 Ability slot, +2 Arcana and Perception, and +1 to Lucid Dreaming rolls.</p></article>
+      <article class="entry" data-meta="+1 Str, +1 Maintenance"><h3>Hrothgar</h3><p class="brief">+1 Strength and Maintenance, and may wear the next armor class above their role. Frontline gains +1 to saving throws instead.</p></article>
+      <article class="entry" data-meta="+1 Con, +1 Str"><h3>Garlean Pureblood</h3><p class="brief">+1 Constitution and Strength, +2 Maintenance and Operate Vehicle. Cannot use Magic abilities or take the Magic role.</p></article>
+      <article class="entry" data-meta="+1 Dex"><h3>Lupin</h3><p class="brief">+1 Dexterity, +2 Survival and Nature, and advantage on saving throws against Blind.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== Life Professions ===== -->
+  <section class="category" id="life">
+    <h2>Life Professions</h2>
+    <p class="intro">Choose up to 2 (Hyur: 3). The names are only templates, so rename them on your sheet to fit your background.</p>
+    <div class="cards">
+      <article class="entry" data-meta="+2 Religion, +1 any skill"><h3>Devotee of the Twelve</h3><p class="brief">Suggested picks by deity.</p><p class="full">Halone: Athletics. Menphina: Persuasion. Thaliak: History. Nymeia: Arcana. Llymlaen: Survival. Oschon: Animal Handling. Byregot: Maintenance. Rhalgr: Acrobatics. Azeyma: Investigation. Nald’Thal: Deception. Nophica: Nature. Althyk: Insight.</p></article>
+      <article class="entry"><h3>Archeologist</h3><p class="brief">+2 History, +1 Acrobatics</p></article>
+      <article class="entry"><h3>The Bloodsands Fighter</h3><p class="brief">+2 Athletics, +1 Acrobatics</p></article>
+      <article class="entry"><h3>Charlatan</h3><p class="brief">+2 Deception, +1 Sleight of Hand</p></article>
+      <article class="entry"><h3>Grand Company Guard</h3><p class="brief">+1 Athletics, Investigation and Insight</p></article>
+      <article class="entry"><h3>Scholar</h3><p class="brief">+1 History, Arcana and Nature</p></article>
+      <article class="entry"><h3>Sharlyan Graduate</h3><p class="brief">+2 Arcana, +1 Nature</p></article>
+      <article class="entry"><h3>Studium</h3><p class="brief">+2 Arcana, +1 Investigation</p></article>
+      <article class="entry"><h3>Courtesan</h3><p class="brief">+2 Persuasion, +1 Deception</p></article>
+      <article class="entry"><h3>Dancer</h3><p class="brief">+2 Performance, +1 Acrobatics</p></article>
+      <article class="entry"><h3>Merchant</h3><p class="brief">+2 Insight, +1 Persuasion</p></article>
+      <article class="entry"><h3>Traveler</h3><p class="brief">+2 Survival, +1 Perception</p></article>
+      <article class="entry"><h3>Fisher</h3><p class="brief">+1 Survival, History and Sleight of Hand</p></article>
+      <article class="entry"><h3>Gambler</h3><p class="brief">+1 Insight, Deception and Sleight of Hand</p></article>
+      <article class="entry"><h3>Hired Hand</h3><p class="brief">+2 Intimidation, +1 Athletics</p></article>
+      <article class="entry"><h3>Rogue</h3><p class="brief">+3 Sleight of Hand</p></article>
+      <article class="entry"><h3>Doctor</h3><p class="brief">+2 Medicine, +1 Nature</p></article>
+      <article class="entry"><h3>Private Eye</h3><p class="brief">+2 Insight, +1 Investigation</p></article>
+      <article class="entry"><h3>Investigator</h3><p class="brief">+3 Investigation</p></article>
+      <article class="entry"><h3>Pirate</h3><p class="brief">+1 Intimidation, Athletics and Operate Vehicle</p></article>
+      <article class="entry"><h3>Magitek Engineer</h3><p class="brief">+2 Maintenance, +1 Operate Vehicle</p></article>
+      <article class="entry"><h3>Pilot</h3><p class="brief">+2 Operate Vehicle, +1 Maintenance</p></article>
+      <article class="entry"><h3>Hunter</h3><p class="brief">+1 Survival, Nature and Animal Handling</p></article>
+      <article class="entry" data-meta="+2 any skill, repeatable"><h3>Wild Card</h3><p class="brief">+2 to any skill of your choice. May be chosen multiple times.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section class="category" id="skills">
+    <h2>Skills</h2>
+    <p class="intro">Characters also place 5 free points on any skills. A skill check adds the governing stat’s modifier.</p>
+    <div class="cards">
+      <article class="entry" data-meta="Strength"><h3>Athletics</h3><p class="brief">Breaking down doors, moving boulders, carrying heavy objects.</p></article>
+      <article class="entry" data-meta="Strength"><h3>Maintenance</h3><p class="brief">Inspecting and repairing technology or equipment by hand.</p></article>
+      <article class="entry" data-meta="Dexterity"><h3>Acrobatics</h3><p class="brief">Walking a tightrope, hanging from a ledge, scaling a wall.</p></article>
+      <article class="entry" data-meta="Dexterity"><h3>Sleight of Hand</h3><p class="brief">Pickpocketing and theft.</p></article>
+      <article class="entry" data-meta="Dexterity"><h3>Stealth</h3><p class="brief">Hiding and staying undetected.</p></article>
+      <article class="entry" data-meta="Dexterity"><h3>Operate Vehicle</h3><p class="brief">Controlling a vehicle or mount.</p></article>
+      <article class="entry" data-meta="Wisdom"><h3>Animal Handling</h3><p class="brief">Dealing with animals, monsters or creatures not your own.</p></article>
+      <article class="entry" data-meta="Wisdom"><h3>Insight</h3><p class="brief">Reading a target’s intentions, such as spotting lies.</p></article>
+      <article class="entry" data-meta="Wisdom"><h3>Medicine</h3><p class="brief">Medicines, poisons and general medical practice. Also used to revive allies.</p></article>
+      <article class="entry" data-meta="Wisdom"><h3>Perception</h3><p class="brief">Your senses and how wary you are of your surroundings.</p></article>
+      <article class="entry" data-meta="Wisdom"><h3>Survival</h3><p class="brief">Navigating, hunting and tracking in unfamiliar situations.</p></article>
+      <article class="entry" data-meta="Intelligence"><h3>Arcana</h3><p class="brief">Identifying magic and understanding the movement of aether.</p></article>
+      <article class="entry" data-meta="Intelligence"><h3>History</h3><p class="brief">Knowledge of local, worldly or personal history.</p></article>
+      <article class="entry" data-meta="Intelligence"><h3>Investigation</h3><p class="brief">Finding clues and hidden objects in a location.</p></article>
+      <article class="entry" data-meta="Intelligence"><h3>Nature</h3><p class="brief">Terrain, weather patterns, and identifying flora and fauna.</p></article>
+      <article class="entry" data-meta="Intelligence"><h3>Religion</h3><p class="brief">Religious practices and customs.</p></article>
+      <article class="entry" data-meta="Charisma"><h3>Deception</h3><p class="brief">Lying convincingly or withholding information.</p></article>
+      <article class="entry" data-meta="Charisma"><h3>Intimidation</h3><p class="brief">Using fear, social pressure or veiled threats to get what you want.</p></article>
+      <article class="entry" data-meta="Charisma"><h3>Performance</h3><p class="brief">Acting convincingly or causing a distraction.</p></article>
+      <article class="entry" data-meta="Charisma"><h3>Persuasion</h3><p class="brief">Swaying choices with tact and sociability.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== Tags ===== -->
+  <section class="category" id="tags">
+    <h2>Ability tags</h2>
+    <p class="intro">Tags augment your Basic Attack (1d10 plus your attacking modifier). Each adds to the SP cost, up to 5 per ability.</p>
+    <div class="cards">
+      <article class="entry" data-meta="1 SP · Elevate"><h3>Damage</h3><p class="brief">Adds 1d10 damage.</p><p class="full">Can be taken multiple times, adding another 1d10 each. The extra dice do not gain your attack modifier.</p></article>
+      <article class="entry" data-meta="1 SP · Elevate"><h3>Heal</h3><p class="brief">Restores 1d10 HP to an ally.</p><p class="full">Can be taken multiple times, adding another 1d10 each. A Magical ability adds your Wisdom modifier to the roll (extra dice do not). A Non-Magical ability gets no modifier.</p></article>
+      <article class="entry" data-meta="1 SP · Elevate"><h3>Area of Effect</h3><p class="brief">Affects 3 targets, split between enemies and allies.</p><p class="full">Each additional instance adds 1 target. Enemies must make a saving throw. Cannot be combined with Multi-Attack, Stun or Knockback.</p></article>
+      <article class="entry" data-meta="1 SP"><h3>Damage Type</h3><p class="brief">Adds another damage type to the ability.</p><p class="full">Lets you hit enemies that resist the first type. Options: Slashing, Blunt, Piercing, Fire, Water, Lightning, Earth, Ice, Wind, Light, Dark and Unaspected.</p></article>
+      <article class="entry" data-meta="1 SP · up to twice"><h3>Multi-Attack</h3><p class="brief">Adds an extra Basic Attack.</p><p class="full">Each extra attack is resolved separately with its own attack roll and modifier, and cannot be changed by other tags. Cannot be used with Area of Effect or in a Limit Break.</p></article>
+      <article class="entry" data-meta="3 SP"><h3>Summon</h3><p class="brief">Calls a Minion for 3 turns.</p><p class="full">You can have one Minion at a time, and using the tag again refreshes the timer. It gets one action on each of your turns, including the turn it appears: a Basic Attack, healing 1d10 HP, helping an ally out of Undying Will or Unconscious, granting Advantage, or casting a debuff. Minion actions use your stat modifiers.</p></article>
+      <article class="entry" data-meta="1 SP"><h3>Esuna</h3><p class="brief">Removes 1 chosen buff or debuff from a target.</p></article>
+      <article class="entry" data-meta="1 SP · Buff"><h3>Help!</h3><p class="brief">Gives an ally Advantage.</p><p class="full">The ally rolls an extra d20 on their next attack or saving throw and keeps the higher result. An ally can only hold one Advantage at a time. It also works on an ally’s skill checks outside combat.</p></article>
+      <article class="entry" data-meta="1 SP · Buff · Elevate"><h3>Shield</h3><p class="brief">Gives an ally 1d10 temporary HP.</p><p class="full">Can be taken multiple times, adding 1d10 each. A character can hold at most 15 + their Constitution modifier (negatives included) in Shield, and only one Shield at a time. A new Shield replaces a lower one. A Magical ability adds your Wisdom modifier to the roll.</p></article>
+      <article class="entry" data-meta="1 SP · Buff"><h3>Reinforce</h3><p class="brief">Gives a target +2 AC for 3 turns.</p></article>
+      <article class="entry" data-meta="1 SP · Buff"><h3>Boost</h3><p class="brief">Gives a target +3 damage on every successful attack for 3 turns.</p></article>
+      <article class="entry" data-meta="1 SP · Buff"><h3>Reflect</h3><p class="brief">Damages the next enemy that hurts the target’s HP.</p><p class="full">It does not trigger on damage to Shield. Roll a die equal to the HP lost plus the Intelligence modifier of whoever applied the buff.</p></article>
+      <article class="entry" data-meta="1 SP · Debuff"><h3>Sunder</h3><p class="brief">Lowers the target’s AC by 2 for 3 turns.</p><p class="full">An enemy can only have one Sunder, and reapplying it refreshes the timer. Some enemies resist it.</p></article>
+      <article class="entry" data-meta="1 SP · Debuff"><h3>Taunt</h3><p class="brief">Forces the target to attack you for 3 turns.</p><p class="full">The target makes a Wisdom saving throw, and is taunted on a failure. An enemy can only have one Taunt, and reapplying it refreshes the timer. Some enemies resist it.</p></article>
+      <article class="entry" data-meta="1 SP · Debuff"><h3>Berserk</h3><p class="brief">Forces the target to attack the closest hostile for 3 turns.</p><p class="full">The target makes a Wisdom saving throw, and is berserk on a failure. An enemy can only have one Berserk, and reapplying it refreshes the timer. On a critical success the target cannot be made Berserk for the rest of combat. Some enemies resist it.</p></article>
+      <article class="entry" data-meta="1 SP · Debuff"><h3>Blind</h3><p class="brief">Gives the target Disadvantage.</p><p class="full">On a failed saving throw, the target rolls an extra d20 on its next attack or saving throw and keeps the lower result. An enemy can only have one Disadvantage. Some enemies are immune or resistant.</p></article>
+      <article class="entry" data-meta="1 SP · Debuff"><h3>Stun</h3><p class="brief">The target loses its action.</p><p class="full">The target is stunned until its turn ends, forfeiting its action. An enemy can only have one Stun. Cannot be used with Area of Effect. Some enemies are immune or resistant.</p></article>
+      <article class="entry" data-meta="2 SP · Debuff"><h3>Knockback</h3><p class="brief">Forces the target to the ground.</p><p class="full">On a failed saving throw, Melee attacks against the target have Advantage and Ranged attacks have Disadvantage. The target must spend a turn getting up, forfeiting its action. Cannot be used with Area of Effect. Some enemies are immune or resistant.</p></article>
+      <article class="entry" data-meta="1 SP · Debuff"><h3>Damage over Time</h3><p class="brief">Deals your attack modifier in damage each turn for 3 turns.</p><p class="full">An enemy can only have one Damage over Time per ability, and reusing that ability refreshes the timer. You must track it yourself, because the damage applies on your turn.</p></article>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden>Nothing matches your search.</p>
+</main>
+
+<dialog id="entryDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-body">
+    <p class="eyebrow" id="dialogCategory"></p>
+    <h2 id="dialogTitle"></h2>
+    <p class="dialog-meta" id="dialogMeta"></p>
+    <p id="dialogBrief"></p>
+    <p id="dialogFull"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="primary">Close</button>
+    </form>
+  </div>
+</dialog>
+
+</body>
+</html>

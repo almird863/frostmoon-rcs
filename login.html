@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Frostmoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Frostmoon</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="compendium.html">Compendium</a>
+    <a href="roster.html">Roster</a>
+    <a href="character.html">Sheet</a>
+    <a href="login.html" data-auth-link aria-current="page">Log in</a>
+  </nav>
+</header>
+
+<main class="auth-wrap">
+
+  <!-- ===== Log in and register ===== -->
+  <section class="card auth-card" id="authCard">
+    <h1>Welcome to Frostmoon</h1>
+    <p class="lead">An account keeps your characters safe and available on every device.</p>
+
+    <div class="tabs" role="tablist" aria-label="Account">
+      <button type="button" role="tab" id="tab-login" aria-controls="loginForm" aria-selected="true">Log in</button>
+      <button type="button" role="tab" id="tab-register" aria-controls="registerForm" aria-selected="false" tabindex="-1">Create account</button>
+    </div>
+
+    <p class="banner" id="banner" role="alert" hidden></p>
+
+    <form id="loginForm" role="tabpanel" aria-labelledby="tab-login" novalidate>
+      <div class="group">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="email" data-rule="email" aria-describedby="loginEmail-error">
+        <p class="error" id="loginEmail-error" hidden></p>
+      </div>
+      <div class="group">
+        <label for="loginPassword">Password</label>
+        <div class="password">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" data-rule="required" aria-describedby="loginPassword-error">
+          <button type="button" class="toggle" data-toggle="loginPassword" aria-label="Show password">Show</button>
+        </div>
+        <p class="error" id="loginPassword-error" hidden></p>
+      </div>
+      <label class="check"><input type="checkbox" name="remember" checked> Stay signed in on this device</label>
+      <button type="submit" class="primary submit">Log in</button>
+    </form>
+
+    <form id="registerForm" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+      <div class="group">
+        <label for="registerUsername">Username</label>
+        <input id="registerUsername" name="username" autocomplete="username" maxlength="24" data-rule="username" aria-describedby="registerUsername-error registerUsername-hint">
+        <p class="hint" id="registerUsername-hint">3 to 24 letters, numbers, dashes or underscores.</p>
+        <p class="error" id="registerUsername-error" hidden></p>
+      </div>
+      <div class="group">
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" name="email" type="email" autocomplete="email" data-rule="email" aria-describedby="registerEmail-error">
+        <p class="error" id="registerEmail-error" hidden></p>
+      </div>
+      <div class="group">
+        <label for="registerPassword">Password</label>
+        <div class="password">
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" data-rule="password" aria-describedby="registerPassword-error registerPassword-hint">
+          <button type="button" class="toggle" data-toggle="registerPassword" aria-label="Show password">Show</button>
+        </div>
+        <p class="hint" id="registerPassword-hint">At least 8 characters.</p>
+        <p class="error" id="registerPassword-error" hidden></p>
+      </div>
+      <div class="group">
+        <label for="registerConfirm">Confirm password</label>
+        <input id="registerConfirm" name="confirm" type="password" autocomplete="new-password" data-rule="confirm" aria-describedby="registerConfirm-error">
+        <p class="error" id="registerConfirm-error" hidden></p>
+      </div>
+      <label class="check"><input type="checkbox" name="remember" checked> Stay signed in on this device</label>
+      <button type="submit" class="primary submit">Create account</button>
+    </form>
+
+    <p class="alt">Not ready yet? <a href="character.html">Continue without an account</a>. Your sheets stay in this browser.</p>
+  </section>
+
+  <!-- ===== Already signed in ===== -->
+  <section class="card auth-card" id="signedIn" hidden>
+    <h1>You’re signed in</h1>
+    <p class="lead">Signed in as <b id="signedInName"></b>.</p>
+    <div class="signed-actions">
+      <a class="button primary" id="continueLink" href="character.html">Continue</a>
+      <button type="button" id="logoutBtn">Log out</button>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

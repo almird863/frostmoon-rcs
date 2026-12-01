@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character sheet · Frostmoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/character.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/character.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Frostmoon</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="compendium.html">Compendium</a>
+    <a href="roster.html">Roster</a>
+    <a href="character.html" aria-current="page">Sheet</a>
+    <a href="login.html" data-auth-link>Log in</a>
+  </nav>
+  <div class="actions">
+    <span id="status" role="status"></span>
+    <button type="button" id="newBtn">New</button>
+    <label class="button">Import<input type="file" id="importFile" accept=".json" hidden></label>
+    <button type="button" id="exportBtn">Export</button>
+    <button type="button" id="saveBtn" class="primary">Save</button>
+  </div>
+</header>
+
+<form id="sheet" autocomplete="off" onsubmit="return false">
+<main class="layout">
+
+  <!-- ===== Vitals ===== -->
+  <aside class="vitals" aria-label="Vitals">
+    <div class="portrait">
+      <button type="button" class="portrait-frame" id="portraitBtn" aria-label="Choose a portrait">
+        <img id="portraitImg" alt="Character portrait" hidden>
+        <span id="portraitHint">Click to add a portrait</span>
+      </button>
+      <input type="file" id="portraitFile" accept="image/*" hidden>
+      <input type="hidden" name="portrait">
+      <button type="button" id="portraitRemove" hidden>Remove portrait</button>
+    </div>
+
+    <input class="char-name" name="charName" placeholder="Character name" aria-label="Character name" maxlength="60">
+    <p class="subtitle" id="subtitle"></p>
+
+    <div class="vital">
+      <label for="hp">Health</label>
+      <div class="vital-row"><input id="hp" name="hp" type="number" min="0"> <span>/ <b id="hpMax"></b></span></div>
+      <div class="bar"><i id="hpBar"></i></div>
+    </div>
+    <div class="vital">
+      <label for="sp">Spell Points</label>
+      <div class="vital-row"><input id="sp" name="sp" type="number" min="0"> <span>/ <b id="spMax"></b></span></div>
+      <div class="bar sp"><i id="spBar"></i></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><span>Armor Class</span><b id="ac"></b></div>
+      <div class="tile"><span>Social resource</span><b id="social"></b></div>
+    </div>
+
+    <div class="counters">
+      <label>Undying Will (0–3) <input name="uw" type="number" min="0" max="3" value="0"></label>
+      <label>Losing Grip (0–3) <input name="lg" type="number" min="0" max="3" value="0"></label>
+    </div>
+    <p class="note">At 0 HP, roll a d20 each turn. 10 or higher adds Undying Will, 9 or lower adds Losing Grip. Three Undying Will stands you up with 1 HP. Three Losing Grip knocks you out.</p>
+
+    <label class="field">Quest Boon (one at a time)
+      <input name="boon">
+    </label>
+
+    <ul id="warnings" class="warnings" aria-live="polite"></ul>
+  </aside>
+
+  <div class="column">
+
+    <!-- ===== Identity ===== -->
+    <section class="card">
+      <h2>Identity</h2>
+      <div class="grid">
+        <label class="field">Race
+          <select name="race">
+            <option value="Hyur" data-any="1" data-life-slots="3" data-note="+1 to any stat of your choice, and a third Life Profession.">Hyur: +1 any stat, 3rd Life Profession</option>
+            <option value="Elezen" data-stats="int:2,wis:2" data-sp="2" data-note="+2 Intelligence and Wisdom, +2 maximum Spell Points.">Elezen: +2 Int and Wis, +2 max SP</option>
+            <option value="Miqo’te" data-stats="dex:1" data-pick="dex" data-note="+1 Dexterity, +2 to a Dexterity skill of your choice, +1 to Initiative rolls.">Miqo’te: +1 Dex, +2 Dex skill, +1 Initiative</option>
+            <option value="Lalafell" data-stats="cha:2" data-pick="cha" data-note="+2 Charisma, +2 to a Charisma skill of your choice.">Lalafell: +2 Cha, +2 Cha skill</option>
+            <option value="Roegadyn" data-stats="con:1" data-note="+1 Constitution. Once per battle when reduced to 0 HP, regain 1d10 + Constitution modifier instead (does not negate Limit Break).">Roegadyn: +1 Con, once-per-battle revive</option>
+            <option value="Au Ra" data-stats="str:1" data-note="+1 Strength. Regenerate 2 HP per turn while above 0 HP.">Au Ra: +1 Str, regenerate 2 HP per turn</option>
+            <option value="Viera" data-skills="Arcana:2,Perception:2" data-note="+1 Ability slot, +2 Arcana and Perception, +1 to Lucid Dreaming rolls.">Viera: +1 Ability slot, +2 Arcana and Perception</option>
+            <option value="Hrothgar" data-stats="str:1" data-skills="Maintenance:1" data-armor-bonus="1" data-note="+1 Strength, +1 Maintenance, wear one armor class above your role. Frontline gains +1 to saving throws instead.">Hrothgar: +1 Str, +1 Maintenance, heavier armor</option>
+            <option value="Garlean Pureblood" data-stats="con:1,str:1" data-skills="Maintenance:2,Operate Vehicle:2" data-no-role="Magic" data-note="+1 Constitution and Strength, +2 Maintenance and Operate Vehicle. Cannot use Magic abilities or take the Magic role.">Garlean Pureblood: +1 Con and Str, no Magic</option>
+            <option value="Lupin" data-stats="dex:1" data-skills="Survival:2,Nature:2" data-note="+1 Dexterity, +2 Survival and Nature, advantage on saving throws against Blind.">Lupin: +1 Dex, +2 Survival and Nature</option>
+          </select>
+        </label>
+
+        <label class="field">Role Profession
+          <select name="role">
+            <option value="Frontline" data-stat="con" data-armor="3" data-note="+2 Constitution, up to Heavy armor. Reduce all damage taken by your Constitution modifier, to a minimum of 1.">Frontline: +2 Con, up to Heavy armor</option>
+            <option value="Support" data-stat="wis" data-armor="1" data-note="+2 Wisdom, Light armor only. +2 to all Heal and Shield rolls.">Support: +2 Wis, Light armor</option>
+            <option value="Martial" data-stat="str" data-armor="2" data-note="+2 Strength, up to Medium armor. Once per turn, deal your attacking modifier as damage if your attack fails.">Martial: +2 Str, up to Medium armor</option>
+            <option value="Agile" data-stat="dex" data-armor="1" data-note="+2 Dexterity, Light armor only. After a successful attack, get a non-stacking +2 to your next attack roll.">Agile: +2 Dex, Light armor</option>
+            <option value="Magic" data-stat="int" data-armor="1" data-note="+2 Intelligence, Light armor only. Choose any element for your attack modifier on each attack.">Magic: +2 Int, Light armor</option>
+            <option value="Charmer" data-stat="cha" data-armor="1" data-note="+2 Charisma, Light armor only. Use Charisma instead of Dexterity for Initiative, and instead of Wisdom for related saves.">Charmer: +2 Cha, Light armor</option>
+          </select>
+        </label>
+
+        <label class="field">Role bonus (+1 to any stat)
+          <select name="roleBonus">
+            <option value="str">Strength</option><option value="dex">Dexterity</option><option value="con">Constitution</option>
+            <option value="wis">Wisdom</option><option value="int">Intelligence</option><option value="cha">Charisma</option>
+          </select>
+        </label>
+
+        <label class="field" id="raceBonusField">Hyur bonus (+1 to any stat)
+          <select name="raceBonus">
+            <option value="str">Strength</option><option value="dex">Dexterity</option><option value="con">Constitution</option>
+            <option value="wis">Wisdom</option><option value="int">Intelligence</option><option value="cha">Charisma</option>
+          </select>
+        </label>
+
+        <label class="field" id="racePickField">Racial skill (+2)
+          <select name="racePick" data-options="skillOptions"></select>
+        </label>
+
+        <label class="field">Armor worn
+          <select name="armor">
+            <option value="Light" data-level="1" data-ac="10">Light: AC 10 + Dex modifier (max 15)</option>
+            <option value="Medium" data-level="2" data-ac="12">Medium: AC 12 + Dex modifier (max 15)</option>
+            <option value="Heavy" data-level="3" data-fixed="16" selected>Heavy: AC 16, Dex saves capped at +2</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" id="raceNote"></p>
+      <p class="note" id="roleNote"></p>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="card">
+      <h2>Stats</h2>
+      <p class="note">Spend 30 points across the base column (0–10 each). Role and race bonuses are added on top. Modifier = total − 5.</p>
+      <table>
+        <thead><tr><th>Stat</th><th>Base</th><th>Bonus</th><th>Total</th><th>Modifier</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Strength</th><td><input type="number" name="stat_str" min="0" max="10" value="0"></td><td id="bonus_str"></td><td id="total_str"></td><td id="mod_str"></td></tr>
+          <tr><th scope="row">Dexterity</th><td><input type="number" name="stat_dex" min="0" max="10" value="0"></td><td id="bonus_dex"></td><td id="total_dex"></td><td id="mod_dex"></td></tr>
+          <tr><th scope="row">Constitution</th><td><input type="number" name="stat_con" min="0" max="10" value="0"></td><td id="bonus_con"></td><td id="total_con"></td><td id="mod_con"></td></tr>
+          <tr><th scope="row">Wisdom</th><td><input type="number" name="stat_wis" min="0" max="10" value="0"></td><td id="bonus_wis"></td><td id="total_wis"></td><td id="mod_wis"></td></tr>
+          <tr><th scope="row">Intelligence</th><td><input type="number" name="stat_int" min="0" max="10" value="0"></td><td id="bonus_int"></td><td id="total_int"></td><td id="mod_int"></td></tr>
+          <tr><th scope="row">Charisma</th><td><input type="number" name="stat_cha" min="0" max="10" value="0"></td><td id="bonus_cha"></td><td id="total_cha"></td><td id="mod_cha"></td></tr>
+        </tbody>
+      </table>
+      <p class="total">Points spent: <b id="pointsSpent"></b> / 30</p>
+    </section>
+
+    <!-- ===== Life Professions ===== -->
+    <section class="card">
+      <h2>Life Professions</h2>
+      <p class="note">Choose up to 2 (Hyur: 3). The names are templates, so rename them on your sheet if you like.</p>
+      <div class="life-row"><select name="life1" data-options="lifeOptions" aria-label="Life Profession 1"></select><select name="life1pick" data-options="skillOptions" aria-label="Skill for profession 1"></select></div>
+      <div class="life-row"><select name="life2" data-options="lifeOptions" aria-label="Life Profession 2"></select><select name="life2pick" data-options="skillOptions" aria-label="Skill for profession 2"></select></div>
+      <div class="life-row" id="lifeRow3"><select name="life3" data-options="lifeOptions" aria-label="Life Profession 3"></select><select name="life3pick" data-options="skillOptions" aria-label="Skill for profession 3"></select></div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="card">
+      <h2>Skills</h2>
+      <p class="note">Check = stat modifier + skill bonus. You have 5 free points to place. Used: <b id="freeUsed"></b> / 5</p>
+      <table>
+        <thead><tr><th>Skill</th><th>Stat</th><th>Free</th><th>Bonus</th><th>Check</th></tr></thead>
+        <tbody id="skillRows">
+          <tr data-skill="Athletics" data-stat="str"><th scope="row">Athletics</th><td>Str</td><td><input type="number" name="skill_Athletics" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Maintenance" data-stat="str"><th scope="row">Maintenance</th><td>Str</td><td><input type="number" name="skill_Maintenance" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Acrobatics" data-stat="dex"><th scope="row">Acrobatics</th><td>Dex</td><td><input type="number" name="skill_Acrobatics" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Sleight of Hand" data-stat="dex"><th scope="row">Sleight of Hand</th><td>Dex</td><td><input type="number" name="skill_Sleight of Hand" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Stealth" data-stat="dex"><th scope="row">Stealth</th><td>Dex</td><td><input type="number" name="skill_Stealth" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Operate Vehicle" data-stat="dex"><th scope="row">Operate Vehicle</th><td>Dex</td><td><input type="number" name="skill_Operate Vehicle" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Animal Handling" data-stat="wis"><th scope="row">Animal Handling</th><td>Wis</td><td><input type="number" name="skill_Animal Handling" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Insight" data-stat="wis"><th scope="row">Insight</th><td>Wis</td><td><input type="number" name="skill_Insight" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Medicine" data-stat="wis"><th scope="row">Medicine</th><td>Wis</td><td><input type="number" name="skill_Medicine" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Perception" data-stat="wis"><th scope="row">Perception</th><td>Wis</td><td><input type="number" name="skill_Perception" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Survival" data-stat="wis"><th scope="row">Survival</th><td>Wis</td><td><input type="number" name="skill_Survival" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Arcana" data-stat="int"><th scope="row">Arcana</th><td>Int</td><td><input type="number" name="skill_Arcana" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="History" data-stat="int"><th scope="row">History</th><td>Int</td><td><input type="number" name="skill_History" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Investigation" data-stat="int"><th scope="row">Investigation</th><td>Int</td><td><input type="number" name="skill_Investigation" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Nature" data-stat="int"><th scope="row">Nature</th><td>Int</td><td><input type="number" name="skill_Nature" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Religion" data-stat="int"><th scope="row">Religion</th><td>Int</td><td><input type="number" name="skill_Religion" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Deception" data-stat="cha"><th scope="row">Deception</th><td>Cha</td><td><input type="number" name="skill_Deception" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Intimidation" data-stat="cha"><th scope="row">Intimidation</th><td>Cha</td><td><input type="number" name="skill_Intimidation" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Performance" data-stat="cha"><th scope="row">Performance</th><td>Cha</td><td><input type="number" name="skill_Performance" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+          <tr data-skill="Persuasion" data-stat="cha"><th scope="row">Persuasion</th><td>Cha</td><td><input type="number" name="skill_Persuasion" min="0" max="5" value="0"></td><td class="bonus"></td><td class="check"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== Resistances ===== -->
+    <section class="card">
+      <h2>Resistances</h2>
+      <p class="note">Up to two resistances, each paired with a weakness. Immune counts as two resistances, Vulnerable as two weaknesses (and needs Immune). Immunity needs officer approval and lore to back it up.</p>
+      <div class="grid">
+        <label class="field">Fire<select name="res_Fire" data-options="resistOptions"></select></label>
+        <label class="field">Water<select name="res_Water" data-options="resistOptions"></select></label>
+        <label class="field">Lightning<select name="res_Lightning" data-options="resistOptions"></select></label>
+        <label class="field">Earth<select name="res_Earth" data-options="resistOptions"></select></label>
+        <label class="field">Ice<select name="res_Ice" data-options="resistOptions"></select></label>
+        <label class="field">Wind<select name="res_Wind" data-options="resistOptions"></select></label>
+        <label class="field">Light<select name="res_Light" data-options="resistOptions"></select></label>
+        <label class="field">Dark<select name="res_Dark" data-options="resistOptions"></select></label>
+      </div>
+    </section>
+
+    <!-- ===== Abilities ===== -->
+    <section class="card">
+      <h2>Abilities</h2>
+      <p class="note">Abilities are built from tags. Each tag adds to the Spell Point cost, up to 5 SP. Area of Effect cannot be combined with Multi-Attack, Stun or Knockback. Multi-Attack can be taken twice.</p>
+      <div id="abilityList"></div>
+      <button type="button" id="addAbilityBtn">Add ability</button>
+    </section>
+
+    <!-- ===== Notes ===== -->
+    <section class="card">
+      <h2>Turn 0, Limit Break and notes</h2>
+      <label class="field">Turn 0 abilities (passives, subject to officer approval)
+        <textarea name="turn0" rows="3"></textarea>
+      </label>
+      <label class="field">Limit Break (up to 10 SP, auto-hits, once per event, leaves you in Undying Will)
+        <textarea name="limitBreak" rows="3"></textarea>
+      </label>
+      <label class="field">Lore and notes
+        <textarea name="notes" rows="5"></textarea>
+      </label>
+    </section>
+
+    <!-- ===== Reference ===== -->
+    <section class="card">
+      <h2>Quick reference</h2>
+      <details>
+        <summary>Health, Spell Points and Armor Class</summary>
+        <p class="note">Health = 25 + Constitution + 2 × Constitution modifier. Negative modifiers do not count (Constitution 7 gives 36). Spell Points start at 20 and are not tied to any stat. Social resource starts at 100 and gains 100 per point of Charisma, up to 1000.</p>
+      </details>
+      <details>
+        <summary>Combat basics</summary>
+        <p class="note">Roll a d20 plus your attacking modifier and meet or exceed the target’s AC. A hit deals 1d10 plus the modifier. Area attacks and saving throws use a DC of 10 to 15, and a successful save halves damage. A natural 20 always succeeds, a natural 1 always fails. Second Wind (HP) and Lucid Dreaming (SP) work once per event as a bonus action with a d10.</p>
+      </details>
+    </section>
+
+  </div>
+</main>
+</form>
+
+<!-- ===== Option lists reused by several selects (copied in by character.js) ===== -->
+<template id="lifeOptions">
+  <option value="" data-skills="">None</option>
+  <option value="Devotee of the Twelve" data-skills="Religion:2,*:1">Devotee of the Twelve: +2 Religion, +1 any skill</option>
+  <option value="Archeologist" data-skills="History:2,Acrobatics:1">Archeologist: +2 History, +1 Acrobatics</option>
+  <option value="The Bloodsands Fighter" data-skills="Athletics:2,Acrobatics:1">The Bloodsands Fighter: +2 Athletics, +1 Acrobatics</option>
+  <option value="Charlatan" data-skills="Deception:2,Sleight of Hand:1">Charlatan: +2 Deception, +1 Sleight of Hand</option>
+  <option value="Grand Company Guard" data-skills="Athletics:1,Investigation:1,Insight:1">Grand Company Guard: +1 Athletics, Investigation, Insight</option>
+  <option value="Scholar" data-skills="History:1,Arcana:1,Nature:1">Scholar: +1 History, Arcana, Nature</option>
+  <option value="Sharlyan Graduate" data-skills="Arcana:2,Nature:1">Sharlyan Graduate: +2 Arcana, +1 Nature</option>
+  <option value="Studium" data-skills="Arcana:2,Investigation:1">Studium: +2 Arcana, +1 Investigation</option>
+  <option value="Courtesan" data-skills="Persuasion:2,Deception:1">Courtesan: +2 Persuasion, +1 Deception</option>
+  <option value="Dancer" data-skills="Performance:2,Acrobatics:1">Dancer: +2 Performance, +1 Acrobatics</option>
+  <option value="Merchant" data-skills="Insight:2,Persuasion:1">Merchant: +2 Insight, +1 Persuasion</option>
+  <option value="Traveler" data-skills="Survival:2,Perception:1">Traveler: +2 Survival, +1 Perception</option>
+  <option value="Fisher" data-skills="Survival:1,History:1,Sleight of Hand:1">Fisher: +1 Survival, History, Sleight of Hand</option>
+  <option value="Gambler" data-skills="Insight:1,Deception:1,Sleight of Hand:1">Gambler: +1 Insight, Deception, Sleight of Hand</option>
+  <option value="Hired Hand" data-skills="Intimidation:2,Athletics:1">Hired Hand: +2 Intimidation, +1 Athletics</option>
+  <option value="Rogue" data-skills="Sleight of Hand:3">Rogue: +3 Sleight of Hand</option>
+  <option value="Doctor" data-skills="Medicine:2,Nature:1">Doctor: +2 Medicine, +1 Nature</option>
+  <option value="Private Eye" data-skills="Insight:2,Investigation:1">Private Eye: +2 Insight, +1 Investigation</option>
+  <option value="Investigator" data-skills="Investigation:3">Investigator: +3 Investigation</option>
+  <option value="Pirate" data-skills="Intimidation:1,Athletics:1,Operate Vehicle:1">Pirate: +1 Intimidation, Athletics, Operate Vehicle</option>
+  <option value="Magitek Engineer" data-skills="Maintenance:2,Operate Vehicle:1">Magitek Engineer: +2 Maintenance, +1 Operate Vehicle</option>
+  <option value="Pilot" data-skills="Operate Vehicle:2,Maintenance:1">Pilot: +2 Operate Vehicle, +1 Maintenance</option>
+  <option value="Hunter" data-skills="Survival:1,Nature:1,Animal Handling:1">Hunter: +1 Survival, Nature, Animal Handling</option>
+  <option value="Wild Card" data-skills="*:2">Wild Card: +2 any skill (can be taken again)</option>
+</template>
+
+<template id="skillOptions">
+  <option value="">Choose a skill</option>
+  <optgroup label="Strength" data-stat="str"><option>Athletics</option><option>Maintenance</option></optgroup>
+  <optgroup label="Dexterity" data-stat="dex"><option>Acrobatics</option><option>Sleight of Hand</option><option>Stealth</option><option>Operate Vehicle</option></optgroup>
+  <optgroup label="Wisdom" data-stat="wis"><option>Animal Handling</option><option>Insight</option><option>Medicine</option><option>Perception</option><option>Survival</option></optgroup>
+  <optgroup label="Intelligence" data-stat="int"><option>Arcana</option><option>History</option><option>Investigation</option><option>Nature</option><option>Religion</option></optgroup>
+  <optgroup label="Charisma" data-stat="cha"><option>Deception</option><option>Intimidation</option><option>Performance</option><option>Persuasion</option></optgroup>
+</template>
+
+<template id="resistOptions">
+  <option value="neutral">Neutral</option>
+  <option value="resistant">Resistant (−50% damage)</option>
+  <option value="immune">Immune (damage becomes 1)</option>
+  <option value="weak">Weakness (+50% damage)</option>
+  <option value="vulnerable">Vulnerable (×2 damage)</option>
+</template>
+
+<template id="abilityTemplate">
+  <article class="ability">
+    <div class="ability-head">
+      <input class="ability-name" placeholder="Ability name" aria-label="Ability name">
+      <span class="ability-cost"></span>
+      <button type="button" class="remove-ability" aria-label="Remove ability">×</button>
+    </div>
+    <textarea class="ability-desc" rows="2" placeholder="How does it look and feel?" aria-label="Ability description"></textarea>
+    <div class="tags"></div>
+    <select class="tag-picker" aria-label="Add a tag">
+      <option value="">Add a tag…</option>
+      <option data-cost="1">Damage</option>
+      <option data-cost="1">Heal</option>
+      <option data-cost="1">Area of Effect</option>
+      <option data-cost="1">Damage Type</option>
+      <option data-cost="1">Multi-Attack</option>
+      <option data-cost="3">Summon</option>
+      <option data-cost="1">Esuna</option>
+      <option data-cost="1">Help!</option>
+      <option data-cost="1">Shield</option>
+      <option data-cost="1">Reinforce</option>
+      <option data-cost="1">Boost</option>
+      <option data-cost="1">Reflect</option>
+      <option data-cost="1">Sunder</option>
+      <option data-cost="1">Taunt</option>
+      <option data-cost="1">Berserk</option>
+      <option data-cost="1">Blind</option>
+      <option data-cost="1">Stun</option>
+      <option data-cost="2">Knockback</option>
+      <option data-cost="1">Damage over Time</option>
+    </select>
+  </article>
+</template>
+
+</body>
+</html>

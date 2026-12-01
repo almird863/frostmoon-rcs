@@ -1,0 +1,129 @@
+/* Page styles for login.html. Shared styles live in base.css. */
+
+.auth-wrap {
+  display: grid;
+  place-items: start center;
+  padding: 3rem 1rem;
+}
+
+.auth-card { width: min(440px, 100%); }
+
+.auth-card h1 {
+  margin: 0;
+  font: 700 2.2rem/1.1 "Cormorant Garamond", Georgia, serif;
+}
+
+.lead {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+  margin: 1.2rem 0;
+  padding: 0.25rem;
+  background: var(--field);
+  border-radius: var(--radius);
+}
+
+.tabs button {
+  background: none;
+  border-color: transparent;
+}
+
+.tabs button[aria-selected="true"] {
+  font-weight: 600;
+  background: var(--accent);
+}
+
+/* ---------- Form fields ---------- */
+
+.group {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.group label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.group input[aria-invalid="true"] { border-color: var(--accent); }
+
+.password { position: relative; }
+
+.password input { padding-right: 4.5rem; }
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  background: none;
+  border-color: transparent;
+  transform: translateY(-50%);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.hint { color: var(--muted); }
+.error { color: var(--accent-soft); }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.check input { width: auto; }
+
+.submit {
+  width: 100%;
+  padding: 0.6rem;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+/* ---------- Messages and links ---------- */
+
+.banner {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  background: var(--raised);
+  border-left: 3px solid var(--muted);
+  border-radius: var(--radius);
+}
+
+.banner.error { border-left-color: var(--accent); }
+
+.alt {
+  margin: 1.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.alt a,
+.lead a { color: var(--accent-soft); }
+
+.signed-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}

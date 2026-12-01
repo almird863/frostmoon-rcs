@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+
+  /* Palette: #4C1010, #D9D9D9, #CC1919, plus darker and lighter shades of them */
+  --bg: #150404;
+  --panel: #260909;
+  --raised: #4C1010;
+  --field: #150404;
+  --line: #6e2222;
+  --ink: #D9D9D9;
+  --muted: #b9a2a2;
+  --accent: #CC1919;
+  --accent-soft: #f08a8a;  /* lighter red for small text, which needs more contrast */
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+/* Without this, display rules on .field and .life-row would override the hidden attribute */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 500px at 80% -10%, #4C1010 0, transparent 60%), var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 Figtree, system-ui, sans-serif;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.3rem;
+  font: 700 1.5rem/1.2 "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(21, 4, 4, 0.9);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  font: 700 1.6rem "Cormorant Garamond", serif;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topbar nav {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+}
+
+.topbar nav a {
+  padding: 0.2rem 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.topbar nav a:hover,
+.topbar nav a[aria-current] {
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#status {
+  min-width: 7rem;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--accent-soft);
+}
+
+/* ---------- Controls ---------- */
+
+button,
+.button {
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover { border-color: var(--accent); }
+
+a.button { text-decoration: none; }
+
+.primary {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+textarea { resize: vertical; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.note {
+  max-width: 70ch;
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ---------- Shared panel ---------- */
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .topbar { position: static; }
+}

@@ -1,0 +1,251 @@
+/* Page styles for index.html. Shared styles live in base.css. */
+
+.content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+}
+
+.content section { margin: 3rem 0; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.hero h1 {
+  margin: 0;
+  font: 700 clamp(3.5rem, 9vw, 6rem)/1 "Cormorant Garamond", Georgia, serif;
+}
+
+.tagline {
+  max-width: 48ch;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.welcome {
+  margin: -0.6rem 0 1.2rem;
+  color: var(--ink);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.cta .button {
+  padding: 0.6rem 1.2rem;
+  text-decoration: none;
+}
+
+.button.ghost {
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.button.ghost:hover { color: var(--ink); }
+
+/* A moon drawn with gradients only, so there is no image to load */
+.moon {
+  justify-self: center;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 62% 66%, rgba(76, 16, 16, 0.35) 0 9%, transparent 10%),
+    radial-gradient(circle at 34% 40%, rgba(76, 16, 16, 0.3) 0 13%, transparent 14%),
+    radial-gradient(circle at 70% 30%, rgba(76, 16, 16, 0.25) 0 6%, transparent 7%),
+    radial-gradient(circle at 35% 30%, #ececec, #D9D9D9 40%, #8f7f7f 80%, #4C1010);
+  border-radius: 50%;
+  box-shadow: 0 0 90px 12px rgba(204, 25, 25, 0.35);
+}
+
+/* ---------- Continue ---------- */
+
+.recent {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.8rem;
+}
+
+.recent a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.recent a:hover { border-color: var(--accent); }
+
+.recent .thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 60px;
+  overflow: hidden;
+  font: 700 1.5rem "Cormorant Garamond", serif;
+  color: var(--muted);
+  background: var(--field);
+  border-radius: 4px;
+}
+
+.recent .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recent b { display: block; }
+
+.recent small {
+  display: block;
+  color: var(--muted);
+}
+
+/* ---------- Feature cards ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.feature h3 {
+  margin: 0;
+  font: 700 1.5rem "Cormorant Garamond", Georgia, serif;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.feature a {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.82rem;
+  background: var(--raised);
+  border-radius: 99px;
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.steps li::before {
+  content: counter(step);
+  font: 700 2.4rem/1 "Cormorant Garamond", serif;
+  color: var(--accent);
+}
+
+.steps h3 {
+  margin: 0.3rem 0;
+  font-size: 1.05rem;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ---------- Facts ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background: var(--raised);
+  border-radius: 10px;
+}
+
+.fact b {
+  font: 700 2.6rem/1 "Cormorant Garamond", serif;
+}
+
+.fact span { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+  }
+
+  .moon {
+    grid-row: 1;
+    width: 180px;
+  }
+}

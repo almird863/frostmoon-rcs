@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frostmoon · Roleplay combat system</title>
+  <meta name="description" content="Build characters, browse the rules and keep your sheets safe for the Frostmoon roleplay combat system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Frostmoon</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="compendium.html">Compendium</a>
+    <a href="roster.html">Roster</a>
+    <a href="character.html">Sheet</a>
+    <a href="login.html" data-auth-link>Log in</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Roleplay combat system</p>
+      <h1>Frostmoon</h1>
+      <p class="tagline">A d20 combat and character system for Final Fantasy XIV roleplay. Build your character, keep track of rules, and have every sheet in one place.</p>
+      <p class="welcome" id="welcome" hidden></p>
+      <div class="cta">
+        <a class="button primary" href="character.html">Create a character</a>
+        <a class="button" href="compendium.html">Browse the compendium</a>
+        <a class="button ghost" href="login.html" id="loginCta">Log in</a>
+      </div>
+    </div>
+    <div class="moon" aria-hidden="true"></div>
+  </section>
+
+  <div class="content">
+
+    <!-- ===== Continue where you left off (filled in by home.js) ===== -->
+    <section class="continue" id="continue" hidden>
+      <h2>Continue</h2>
+      <div class="recent" id="recent"></div>
+    </section>
+
+    <!-- ===== What's here ===== -->
+    <section>
+      <h2>What you can do here</h2>
+      <div class="features">
+        <article class="card feature">
+          <h3>Character sheet</h3>
+          <p>Spend your 30 stat points, pick a race, role and life professions, and build abilities from tags. Health, Spell Points and Armor Class work themselves out, and the sheet warns you when a rule is broken.</p>
+          <a href="character.html">Open the sheet</a>
+        </article>
+        <article class="card feature">
+          <h3>Compendium</h3>
+          <p>Every rule, role, race, profession, skill and ability tag from the Guide Book in one searchable place, with a full entry for each.</p>
+          <a href="compendium.html">Open the compendium</a>
+        </article>
+        <article class="card feature">
+          <h3>Your roster</h3>
+          <p>All of your characters in one list, ready to open, edit and share with your game master.</p>
+          <span class="badge">Coming soon</span>
+        </article>
+        <article class="card feature">
+          <h3>Account</h3>
+          <p>Sheets always save in your browser. With an account they are also kept on the server, so they follow you to any device.</p>
+          <a href="login.html">Log in or sign up</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== How a character comes together ===== -->
+    <section>
+      <h2>A character in four steps</h2>
+      <ol class="steps">
+        <li>
+          <h3>Choose a race and a role</h3>
+          <p>Ten races and six roles, each with its own bonuses. Your role also decides which armor you can wear.</p>
+        </li>
+        <li>
+          <h3>Spend 30 stat points</h3>
+          <p>Strength, Dexterity, Constitution, Wisdom, Intelligence and Charisma, from 0 to 10. Every stat starts at 5 for a modifier of +0.</p>
+        </li>
+        <li>
+          <h3>Add professions and skills</h3>
+          <p>Pick two life professions (three for a Hyur) and place 5 free points across twenty skills.</p>
+        </li>
+        <li>
+          <h3>Build your abilities</h3>
+          <p>Combine tags such as Damage, Heal, Shield or Stun into abilities that cost up to 5 Spell Points.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== At a glance ===== -->
+    <section>
+      <h2>At a glance</h2>
+      <div class="facts">
+        <div class="fact"><b>6</b><span>Roles</span></div>
+        <div class="fact"><b>10</b><span>Races</span></div>
+        <div class="fact"><b>24</b><span>Life professions</span></div>
+        <div class="fact"><b>20</b><span>Skills</span></div>
+        <div class="fact"><b>19</b><span>Ability tags</span></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Frostmoon is an unofficial fan project. Final Fantasy XIV is a trademark of Square Enix.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* Page styles for compendium.html. Shared styles live in base.css. */
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.page-head h1 {
+  margin: 0 0 0.3rem;
+  font: 700 2.6rem/1.1 "Cormorant Garamond", Georgia, serif;
+}
+
+.page-head p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Search and filters ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 3.6rem;
+  z-index: 4;
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  padding: 0.7rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+#search { max-width: 380px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filters button { border-radius: 99px; }
+
+.filters button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.count {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Categories and entry cards ---------- */
+
+.category { margin: 1.6rem 0 2rem; }
+
+.intro {
+  max-width: 70ch;
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.entry:hover,
+.entry:focus-visible { border-color: var(--accent); }
+
+.entry h3 {
+  margin: 0;
+  font: 700 1.25rem/1.2 "Cormorant Garamond", Georgia, serif;
+}
+
+.entry .brief {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* The long text only appears in the dialog */
+.entry .full { display: none; }
+
+/* The short label under each card is read from its data-meta attribute */
+.entry[data-meta]::after {
+  content: attr(data-meta);
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--accent-soft);
+}
+
+.empty {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Dialog ---------- */
+
+dialog {
+  width: min(640px, 92vw);
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+dialog::backdrop { background: rgba(10, 0, 0, 0.75); }
+
+.dialog-body {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.3rem 1.5rem;
+}
+
+.dialog-body p { margin: 0; }
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+dialog h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 2rem;
+  border: 0;
+}
+
+.dialog-meta {
+  justify-self: start;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.85rem;
+  background: var(--raised);
+  border-radius: 99px;
+}
+
+#dialogBrief { color: var(--muted); }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 860px) {
+  .toolbar { position: static; }
+}
