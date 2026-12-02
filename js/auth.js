@@ -3,7 +3,7 @@
 // Shared by every page. This is the only place that knows where the back end lives.
 // Set API_BASE to your Render URL once the server exists, e.g. 'https://frostmoon-api.onrender.com'
 const Auth = (() => {
-  const API_BASE = null;
+  const API_BASE = "https://frostmoon-api.onrender.com";
 
   const TOKEN_KEY = 'frostmoon.token';
   const USER_KEY = 'frostmoon.user';
