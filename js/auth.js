@@ -79,11 +79,23 @@ const Auth = (() => {
     return data;
   }
 
-  // Any link marked data-auth-link shows the username when signed in
-  document.querySelectorAll('[data-auth-link]').forEach(link => {
-    const user = getUser();
-    link.textContent = user && getToken() ? user.username : 'Log in';
-  });
+  // Pages that need an account call this first. Anyone who is not logged in is sent to the
+  // login page, which brings them back here afterwards (including a ?id= in the address).
+  function requireLogin() {
+    if (isLoggedIn()) return true;
+    const page = location.pathname.split('/').pop() || 'index.html';
+    location.replace('login.html?next=' + encodeURIComponent(page + location.search));
+    return false;
+  }
 
-  return { getToken, getUser, isLoggedIn, isConfigured, setSession, clearSession, api };
+  // Any link marked data-auth-link shows the username when signed in
+  function updateAuthLinks() {
+    document.querySelectorAll('[data-auth-link]').forEach(link => {
+      link.textContent = isLoggedIn() ? getUser().username : 'Log in';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateAuthLinks);
+  else updateAuthLinks();
+
+  return { getToken, getUser, isLoggedIn, isConfigured, setSession, clearSession, requireLogin, api };
 })();

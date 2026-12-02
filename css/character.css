@@ -274,3 +274,16 @@ summary { cursor: pointer; }
   .vitals,
   .topbar { position: static; }
 }
+
+/* ---------- Loading ---------- */
+
+.load-state {
+  max-width: 480px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.load-state .button,
+.load-state button { margin: 0 0.2rem; }

@@ -1,7 +1,5 @@
 'use strict';
 
-const STORAGE_KEY = 'frostmoon.characters';
-const LAST_KEY = 'frostmoon.last';
 
 const STATS = ['str', 'dex', 'con', 'wis', 'int', 'cha'];
 const MAX_STAT_POINTS = 30;
@@ -354,47 +352,115 @@ function setStatus(text) {
   byId('status').textContent = text;
 }
 
+// The server is the only place characters are stored. Edits are saved a moment after
+// the person stops typing, and one save runs at a time.
+let isDirty = false;
+let isSaving = false;
+let saveAgain = false;
+
 async function save() {
   clearTimeout(saveTimer);
-  let data;
-
-  try {
-    data = collect();
-    const all = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    all[data.id] = data;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-    localStorage.setItem(LAST_KEY, data.id);
-    setStatus('Saved on this device');
-  } catch (error) {
-    console.error(error);
-    setStatus('Save failed');
+  if (isSaving) {
+    saveAgain = true;
     return;
   }
 
-  // The local copy is always kept. Signed-in users also get a copy on the server.
-  if (Auth.isConfigured() && Auth.isLoggedIn()) {
-    try {
-      await Auth.api(`/api/characters/${data.id}`, { method: 'PUT', body: data });
-      setStatus('Saved to your account');
-    } catch (error) {
-      console.error(error);
-      setStatus('Saved here, account sync failed');
-    }
+  isSaving = true;
+  isDirty = false;
+  setStatus('Saving…');
+
+  try {
+    const data = collect();
+    await Auth.api(`/api/characters/${encodeURIComponent(data.id)}`, { method: 'PUT', body: data });
+    rememberIdInAddress(data.id);
+    setStatus(isDirty ? 'Unsaved changes' : 'Saved');
+  } catch (error) {
+    isDirty = true;
+    handleSaveError(error);
+  } finally {
+    isSaving = false;
+  }
+
+  if (saveAgain) {
+    saveAgain = false;
+    save();
+  }
+}
+
+function handleSaveError(error) {
+  console.error(error, error.fields);
+  if (error.status === 401) {
+    Auth.requireLogin();
+  } else if (error.status === 400) {
+    setStatus('The server rejected this sheet');
+  } else {
+    setStatus('Save failed, trying again soon');
+    saveTimer = setTimeout(save, 10000);
   }
 }
 
 function queueSave() {
+  isDirty = true;
   setStatus('Unsaved changes');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(save, 800);
 }
 
-function exportCharacter() {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(collect(), null, 2)], { type: 'application/json' }));
-  link.download = (field('charName').value || 'character').replace(/\W+/g, '_') + '.json';
-  link.click();
-  URL.revokeObjectURL(link.href);
+// Waits for a save in progress, then saves anything still waiting
+async function flushSave() {
+  while (isSaving) await new Promise(resolve => setTimeout(resolve, 100));
+  if (isDirty) await save();
+}
+
+// A new character gets its address after the first save, so reloading the page finds it again
+function rememberIdInAddress(id) {
+  if (!new URLSearchParams(location.search).get('id')) {
+    history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+  }
+}
+
+// ---------- Loading from the server ----------
+
+function showSheet(statusText) {
+  byId('loadState').hidden = true;
+  form.hidden = false;
+  setStatus(statusText);
+}
+
+function showLoadProblem(message) {
+  byId('loadMessage').textContent = message;
+  byId('loadActions').hidden = false;
+}
+
+async function loadCharacter() {
+  const id = new URLSearchParams(location.search).get('id');
+
+  // No id in the address means a new character. It reaches the server on the first save.
+  if (!id) {
+    apply({});
+    showSheet('');
+    return;
+  }
+
+  byId('loadActions').hidden = true;
+  byId('loadMessage').textContent = 'Loading your character…';
+  // The free Render plan puts the server to sleep, so the first request can take a minute
+  const wakeNotice = setTimeout(() => {
+    byId('loadMessage').textContent = 'Waking the server up. This can take up to a minute.';
+  }, 4000);
+
+  try {
+    const data = await Auth.api(`/api/characters/${encodeURIComponent(id)}`);
+    apply(data.character);
+    showSheet('Saved');
+  } catch (error) {
+    console.error(error);
+    if (error.status === 401) Auth.requireLogin();
+    else if (error.status === 404) showLoadProblem('That character was not found. It may have been deleted.');
+    else showLoadProblem(error.message);
+  } finally {
+    clearTimeout(wakeNotice);
+  }
 }
 
 // ---------- Events ----------
@@ -439,24 +505,21 @@ byId('portraitRemove').addEventListener('click', () => {
 
 byId('addAbilityBtn').addEventListener('click', () => { addAbility(); render(); queueSave(); });
 byId('saveBtn').addEventListener('click', save);
-byId('exportBtn').addEventListener('click', exportCharacter);
+byId('retryBtn').addEventListener('click', loadCharacter);
 
-byId('newBtn').addEventListener('click', () => {
-  if (!confirm('Start a new character? The current one stays in your saved characters.')) return;
-  save();
-  apply({});
-  save();
+byId('newBtn').addEventListener('click', async () => {
+  await flushSave();
+  if (isDirty && !confirm('Your latest changes could not be saved. Leave anyway?')) return;
+  isDirty = false;
+  location.href = 'character.html';
 });
 
-byId('importFile').addEventListener('change', async event => {
-  try {
-    apply(JSON.parse(await event.target.files[0].text()));
-    save();
-  } catch (error) {
-    console.error(error);
-    setStatus('Import failed');
-  }
-  event.target.value = '';
+// Warn before closing the tab while changes are unsaved, and save when the tab is hidden
+window.addEventListener('beforeunload', event => {
+  if (isDirty || isSaving) event.preventDefault();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && isDirty) save();
 });
 
 // ---------- Start ----------
@@ -464,12 +527,6 @@ byId('importFile').addEventListener('change', async event => {
 fillSelects();
 readTagCosts();
 
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  const wantedId = new URLSearchParams(location.search).get('id') || localStorage.getItem(LAST_KEY);
-  if (saved[wantedId]) apply(saved[wantedId]);
-  else render();
-} catch (error) {
-  console.error(error);
-  render();
-}
+// character.html already sent logged-out visitors away. This check only stops the page from
+// asking the server for anything in the moment before that redirect happens.
+if (Auth.isLoggedIn()) loadCharacter();

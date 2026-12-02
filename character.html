@@ -9,7 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/character.css">
-  <script src="js/auth.js" defer></script>
+  <!-- auth.js runs first and without defer, so a visitor who is not logged in is sent away before anything is drawn -->
+  <script src="js/auth.js"></script>
+  <script>Auth.requireLogin();</script>
   <script src="js/character.js" defer></script>
 </head>
 <body>
@@ -26,13 +28,20 @@
   <div class="actions">
     <span id="status" role="status"></span>
     <button type="button" id="newBtn">New</button>
-    <label class="button">Import<input type="file" id="importFile" accept=".json" hidden></label>
-    <button type="button" id="exportBtn">Export</button>
     <button type="button" id="saveBtn" class="primary">Save</button>
   </div>
 </header>
 
-<form id="sheet" autocomplete="off" onsubmit="return false">
+<!-- Shown while the character loads from the server, or when loading fails -->
+<div class="load-state" id="loadState" role="status">
+  <p id="loadMessage">Loading your character…</p>
+  <p id="loadActions" hidden>
+    <button type="button" id="retryBtn">Try again</button>
+    <a class="button" href="character.html">New character</a>
+  </p>
+</div>
+
+<form id="sheet" autocomplete="off" onsubmit="return false" hidden>
 <main class="layout">
 
   <!-- ===== Vitals ===== -->
@@ -148,12 +157,12 @@
       <table>
         <thead><tr><th>Stat</th><th>Base</th><th>Bonus</th><th>Total</th><th>Modifier</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Strength</th><td><input type="number" name="stat_str" min="0" max="10" value="0"></td><td id="bonus_str"></td><td id="total_str"></td><td id="mod_str"></td></tr>
-          <tr><th scope="row">Dexterity</th><td><input type="number" name="stat_dex" min="0" max="10" value="0"></td><td id="bonus_dex"></td><td id="total_dex"></td><td id="mod_dex"></td></tr>
-          <tr><th scope="row">Constitution</th><td><input type="number" name="stat_con" min="0" max="10" value="0"></td><td id="bonus_con"></td><td id="total_con"></td><td id="mod_con"></td></tr>
-          <tr><th scope="row">Wisdom</th><td><input type="number" name="stat_wis" min="0" max="10" value="0"></td><td id="bonus_wis"></td><td id="total_wis"></td><td id="mod_wis"></td></tr>
-          <tr><th scope="row">Intelligence</th><td><input type="number" name="stat_int" min="0" max="10" value="0"></td><td id="bonus_int"></td><td id="total_int"></td><td id="mod_int"></td></tr>
-          <tr><th scope="row">Charisma</th><td><input type="number" name="stat_cha" min="0" max="10" value="0"></td><td id="bonus_cha"></td><td id="total_cha"></td><td id="mod_cha"></td></tr>
+          <tr><th scope="row">Strength</th><td><input type="number" name="stat_str" min="0" max="10" value="5"></td><td id="bonus_str"></td><td id="total_str"></td><td id="mod_str"></td></tr>
+          <tr><th scope="row">Dexterity</th><td><input type="number" name="stat_dex" min="0" max="10" value="5"></td><td id="bonus_dex"></td><td id="total_dex"></td><td id="mod_dex"></td></tr>
+          <tr><th scope="row">Constitution</th><td><input type="number" name="stat_con" min="0" max="10" value="5"></td><td id="bonus_con"></td><td id="total_con"></td><td id="mod_con"></td></tr>
+          <tr><th scope="row">Wisdom</th><td><input type="number" name="stat_wis" min="0" max="10" value="5"></td><td id="bonus_wis"></td><td id="total_wis"></td><td id="mod_wis"></td></tr>
+          <tr><th scope="row">Intelligence</th><td><input type="number" name="stat_int" min="0" max="10" value="5"></td><td id="bonus_int"></td><td id="total_int"></td><td id="mod_int"></td></tr>
+          <tr><th scope="row">Charisma</th><td><input type="number" name="stat_cha" min="0" max="10" value="5"></td><td id="bonus_cha"></td><td id="total_cha"></td><td id="mod_cha"></td></tr>
         </tbody>
       </table>
       <p class="total">Points spent: <b id="pointsSpent"></b> / 30</p>

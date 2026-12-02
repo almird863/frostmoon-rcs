@@ -17,11 +17,11 @@ const forms = {
 
 // ---------- Where to go next ----------
 
-// Only plain page names like "character.html" are accepted, so a crafted link
-// can't send someone to another site after logging in.
+// Only plain page names like "character.html" or "character.html?id=abc" are accepted,
+// so a crafted link can't send someone to another site after logging in.
 function redirectTarget() {
   const next = new URLSearchParams(location.search).get('next');
-  return /^[\w-]+\.html$/.test(next || '') ? next : DEFAULT_REDIRECT;
+  return /^[\w-]+\.html(\?[\w=&-]*)?$/.test(next || '') ? next : DEFAULT_REDIRECT;
 }
 
 // ---------- Tabs ----------
@@ -175,5 +175,5 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 if (Auth.isLoggedIn()) showSignedIn();
 else if (location.hash === '#register') showTab('register');
 if (!Auth.isConfigured() && !Auth.isLoggedIn()) {
-  showBanner('The server is not connected yet, so accounts are not available. You can still use the sheet without one.', 'info');
+  showBanner('The server is not connected yet, so accounts and the character sheet are not available. The compendium still works.', 'info');
 }

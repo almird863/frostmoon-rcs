@@ -1,7 +1,5 @@
 'use strict';
 
-const STORAGE_KEY = 'frostmoon.characters';
-
 // ---------- Signed-in greeting ----------
 
 function showWelcome() {
@@ -14,14 +12,6 @@ function showWelcome() {
 
 // ---------- Recent characters ----------
 
-function savedCharacters() {
-  try {
-    return Object.values(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
-  } catch {
-    return [];
-  }
-}
-
 // One link per character, built with textContent so names can never inject markup
 function characterLink(character) {
   const link = document.createElement('a');
@@ -29,14 +19,7 @@ function characterLink(character) {
 
   const thumb = document.createElement('span');
   thumb.className = 'thumb';
-  if (character.portrait) {
-    const image = document.createElement('img');
-    image.src = character.portrait;
-    image.alt = '';
-    thumb.append(image);
-  } else {
-    thumb.textContent = (character.charName || '?').trim().charAt(0).toUpperCase();
-  }
+  thumb.textContent = (character.charName || '?').trim().charAt(0).toUpperCase();
 
   const text = document.createElement('span');
   const name = document.createElement('b');
@@ -50,14 +33,21 @@ function characterLink(character) {
   return link;
 }
 
-function showRecent() {
-  const recent = savedCharacters()
-    .sort((a, b) => (b.updated || 0) - (a.updated || 0))
-    .slice(0, 3);
-  if (!recent.length) return;
+// Asks the server for the signed-in player's newest characters. The section stays hidden
+// when logged out, when the server can't be reached, or when there are none yet.
+async function showRecent() {
+  if (!Auth.isLoggedIn() || !Auth.isConfigured()) return;
 
-  document.getElementById('recent').append(...recent.map(characterLink));
-  document.getElementById('continue').hidden = false;
+  try {
+    const data = await Auth.api('/api/characters');
+    const recent = data.characters.slice(0, 3);
+    if (!recent.length) return;
+
+    document.getElementById('recent').append(...recent.map(characterLink));
+    document.getElementById('continue').hidden = false;
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 showWelcome();
