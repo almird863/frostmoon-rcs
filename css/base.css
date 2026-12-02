@@ -41,13 +41,16 @@
 /* Without this, display rules on classes like .field would override the hidden attribute */
 [hidden] { display: none !important; }
 
+/* The page color goes on the root element, and the silver glow is drawn once on the body.
+   Without no-repeat, a short page made the glow tile again further down the screen. */
+html { background: var(--bg); }
+
 body {
+  min-height: 100vh;
   margin: 0;
   color: var(--ink);
   font: 400 15px/1.55 var(--font-body);
-  background:
-    radial-gradient(900px 420px at 50% -12%, rgba(195, 201, 210, 0.1), transparent 70%),
-    var(--bg);
+  background: radial-gradient(900px 420px at 50% -12%, rgba(195, 201, 210, 0.1), transparent 70%) top center / 100% 100vh no-repeat;
 }
 
 a { color: var(--silver); }

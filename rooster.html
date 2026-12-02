@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roster · Frostmoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/roster.css">
+  <!-- auth.js runs first and without defer, so a visitor who is not logged in is sent away before anything is drawn -->
+  <script src="js/auth.js"></script>
+  <script>Auth.requireLogin();</script>
+  <script src="js/roster.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Frostmoon</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="compendium.html">Compendium</a>
+    <a href="roster.html" aria-current="page">Roster</a>
+    <a href="character.html">Sheet</a>
+    <a href="login.html" data-auth-link>Log in</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Your roster</h1>
+    <p>Every character on your account. Open one to edit it, copy it as a starting point, or delete the ones you no longer need.</p>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Search by name, race or role" aria-label="Search your characters">
+    <a class="button primary" href="character.html">New character</a>
+    <span class="count" id="count"></span>
+  </div>
+
+  <p class="announce" id="announce" role="status"></p>
+
+  <!-- Loading, empty, no-match and error messages all use this block -->
+  <div class="state" id="state" role="status">
+    <p id="stateMessage">Loading your characters…</p>
+    <p id="stateActions" hidden>
+      <button type="button" id="retryBtn" hidden>Try again</button>
+      <a class="button primary" id="createLink" href="character.html" hidden>Create a character</a>
+    </p>
+  </div>
+
+  <div class="roster" id="roster" hidden></div>
+</main>
+
+<!-- One character card, copied by roster.js for each character -->
+<template id="cardTemplate">
+  <article class="card character">
+    <span class="thumb"><img alt="" hidden><span class="initial"></span></span>
+    <div class="info">
+      <a class="name open"></a>
+      <p class="subtitle"></p>
+      <p class="meta">
+        <span class="edited"></span>
+        <span class="issues" hidden></span>
+      </p>
+    </div>
+    <div class="row-actions">
+      <a class="button open">Open</a>
+      <button type="button" class="duplicate">Duplicate</button>
+      <button type="button" class="delete">Delete</button>
+    </div>
+  </article>
+</template>
+
+<dialog id="deleteDialog" aria-labelledby="deleteTitle">
+  <div class="dialog-body">
+    <h2 id="deleteTitle">Delete this character?</h2>
+    <p><b id="deleteName"></b> will be deleted for good. This cannot be undone.</p>
+    <p class="error" id="deleteError" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="cancelDelete">Cancel</button>
+      <button type="button" class="primary" id="confirmDelete">Delete</button>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
