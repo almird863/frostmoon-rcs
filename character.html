@@ -161,8 +161,8 @@
           <tr><th scope="row">Strength</th><td><input type="number" name="stat_str" min="0" max="10" value="0"></td><td id="bonus_str"></td><td id="total_str"></td><td id="mod_str"></td></tr>
           <tr><th scope="row">Dexterity</th><td><input type="number" name="stat_dex" min="0" max="10" value="0"></td><td id="bonus_dex"></td><td id="total_dex"></td><td id="mod_dex"></td></tr>
           <tr><th scope="row">Constitution</th><td><input type="number" name="stat_con" min="0" max="10" value="0"></td><td id="bonus_con"></td><td id="total_con"></td><td id="mod_con"></td></tr>
-          <tr><th scope="row">Wisdom</th><td><input type="number" name="stat_wis" min="0" max="10" value="0"></td><td id="bonus_wis"></td><td id="total_wis"></td><td id="mod_wis"></td></tr>
           <tr><th scope="row">Intelligence</th><td><input type="number" name="stat_int" min="0" max="10" value="0"></td><td id="bonus_int"></td><td id="total_int"></td><td id="mod_int"></td></tr>
+          <tr><th scope="row">Wisdom</th><td><input type="number" name="stat_wis" min="0" max="10" value="0"></td><td id="bonus_wis"></td><td id="total_wis"></td><td id="mod_wis"></td></tr>
           <tr><th scope="row">Charisma</th><td><input type="number" name="stat_cha" min="0" max="10" value="0"></td><td id="bonus_cha"></td><td id="total_cha"></td><td id="mod_cha"></td></tr>
         </tbody>
       </table>
@@ -228,7 +228,7 @@
     <!-- ===== Abilities ===== -->
     <section class="card">
       <h2>Abilities</h2>
-      <p class="note">Abilities are built from tags. Each tag adds to the Spell Point cost, up to 5 SP. Area of Effect cannot be combined with Multi-Attack, Stun or Knockback. Multi-Attack can be taken twice.</p>
+      <p class="note">Abilities are built from tags. Each tag adds to the Spell Point cost, up to 5 SP. Area of Effect cannot be combined with Multi-Attack, Stun or Knockback. Multi-Attack can be taken twice. For an effect that no tag covers, add Custom (1 SP) and describe it in the ability. Custom tags need officer approval.</p>
       <div id="abilityList"></div>
       <button type="button" id="addAbilityBtn">Add ability</button>
     </section>
@@ -340,6 +340,7 @@
       <option data-cost="1">Stun</option>
       <option data-cost="2">Knockback</option>
       <option data-cost="1">Damage over Time</option>
+      <option data-cost="1">Custom</option>
     </select>
   </article>
 </template>

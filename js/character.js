@@ -243,6 +243,7 @@ function renderWarnings(c, freeUsed) {
   abilityList.querySelectorAll('.ability').forEach((card, index) => {
     const name = card.querySelector('.ability-name').value || 'Ability ' + (index + 1);
     const tags = [...card.querySelectorAll('.chip')].map(chip => chip.dataset.tag);
+    if (tags.includes('Custom')) warnings.push(`${name} uses a Custom tag, which needs officer approval.`);
     if (abilityCost(card) > MAX_ABILITY_SP) warnings.push(`${name} costs more than ${MAX_ABILITY_SP} SP.`);
     if (tags.filter(tag => tag === 'Multi-Attack').length > 2) warnings.push(`${name} can only take Multi-Attack twice.`);
     if (tags.includes('Area of Effect') && tags.some(tag => TAGS_BLOCKED_WITH_AOE.includes(tag))) {
