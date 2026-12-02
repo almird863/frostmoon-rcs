@@ -1,0 +1,135 @@
+/* Page styles for roster.html. Shared styles live in base.css. */
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.page-head h1 {
+  margin: 0 0 0.3rem;
+  font: 700 2.6rem/1.1 "Cormorant Garamond", Georgia, serif;
+}
+
+.page-head p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Toolbar and messages ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.2rem 0 0.6rem;
+}
+
+#search {
+  flex: 1;
+  max-width: 380px;
+}
+
+.count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.announce {
+  min-height: 1.4em;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  color: var(--accent-soft);
+}
+
+.state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.state .button,
+.state button { margin: 0 0.2rem; }
+
+/* ---------- Character cards ---------- */
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.character {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem 1rem;
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 80px;
+  overflow: hidden;
+  font: 700 2rem "Cormorant Garamond", serif;
+  color: var(--muted);
+  background: var(--field);
+  border-radius: var(--radius);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info { min-width: 0; }
+
+.name {
+  display: block;
+  overflow: hidden;
+  font: 700 1.4rem/1.2 "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name:hover { color: var(--accent-soft); }
+
+.subtitle,
+.meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.issues {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.6rem;
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: 99px;
+}
+
+.row-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.row-actions .button { text-decoration: none; }
+
+.delete:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--accent-soft);
+}

@@ -272,23 +272,26 @@ function limitRacePick(stat) {
 // ---------- Portrait ----------
 
 // Center-crops the image to 4:5 and shrinks it, so the saved character stays small.
-// The result is stored as text in the hidden "portrait" field like every other value.
+// The results are stored as text in hidden fields like every other value.
+function cropToDataUrl(image, width, height, quality) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+
+  const scale = Math.max(width / image.width, height / image.height);
+  const drawWidth = image.width * scale;
+  const drawHeight = image.height * scale;
+  canvas.getContext('2d').drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+  return canvas.toDataURL('image/jpeg', quality);
+}
+
 function loadPortrait(file) {
-  const width = 400;
-  const height = 500;
   const image = new Image();
 
   image.onload = () => {
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-
-    const scale = Math.max(width / image.width, height / image.height);
-    const drawWidth = image.width * scale;
-    const drawHeight = image.height * scale;
-    canvas.getContext('2d').drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
-
-    field('portrait').value = canvas.toDataURL('image/jpeg', 0.85);
+    field('portrait').value = cropToDataUrl(image, 400, 500, 0.85);
+    // A tiny copy for the roster list, which would be too heavy with full portraits
+    field('portraitThumb').value = cropToDataUrl(image, 80, 100, 0.7);
     URL.revokeObjectURL(image.src);
     render();
     queueSave();
@@ -337,6 +340,7 @@ function collect() {
 function apply(data) {
   form.reset();
   field('portrait').value = '';
+  field('portraitThumb').value = '';
   characterId = data.id || makeId();
   [...form.elements].forEach(element => {
     if (element.name && data[element.name] !== undefined) element.value = data[element.name];
@@ -499,6 +503,7 @@ byId('portraitFile').addEventListener('change', event => {
 });
 byId('portraitRemove').addEventListener('click', () => {
   field('portrait').value = '';
+  field('portraitThumb').value = '';
   render();
   queueSave();
 });

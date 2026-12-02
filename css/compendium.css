@@ -112,39 +112,13 @@
   color: var(--muted);
 }
 
-/* ---------- Dialog ---------- */
-
-dialog {
-  width: min(640px, 92vw);
-  padding: 0;
-  color: var(--ink);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-dialog::backdrop { background: rgba(10, 0, 0, 0.75); }
-
-.dialog-body {
-  display: grid;
-  gap: 0.6rem;
-  padding: 1.3rem 1.5rem;
-}
-
-.dialog-body p { margin: 0; }
+/* ---------- Dialog (the shared dialog styles are in base.css) ---------- */
 
 .eyebrow {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-soft);
-}
-
-dialog h2 {
-  margin: 0;
-  padding: 0;
-  font-size: 2rem;
-  border: 0;
 }
 
 .dialog-meta {
@@ -156,12 +130,6 @@ dialog h2 {
 }
 
 #dialogBrief { color: var(--muted); }
-
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.4rem;
-}
 
 @media (max-width: 860px) {
   .toolbar { position: static; }
