@@ -1,22 +1,5 @@
 /* Page styles for compendium.html. Shared styles live in base.css. */
 
-.wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 1.25rem;
-}
-
-.page-head h1 {
-  margin: 0 0 0.3rem;
-  font: 700 2.6rem/1.1 "Cormorant Garamond", Georgia, serif;
-}
-
-.page-head p {
-  max-width: 65ch;
-  margin: 0;
-  color: var(--muted);
-}
-
 /* ---------- Search and filters ---------- */
 
 .toolbar {
@@ -39,18 +22,19 @@
   gap: 0.4rem;
 }
 
-.filters button { border-radius: 99px; }
+.filters button {
+  font-size: 0.82rem;
+  border-radius: 99px;
+}
 
 .filters button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
+  font-weight: 600;
+  color: #0a0b0d;
+  background: var(--metal);
+  border-color: #dfe3e9;
 }
 
-.count {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
+.count { margin: 0; }
 
 /* ---------- Categories and entry cards ---------- */
 
@@ -74,18 +58,25 @@
   flex-direction: column;
   gap: 0.3rem;
   padding: 0.8rem 0.9rem;
-  background: var(--raised);
+  background: var(--panel);
   border: 1px solid var(--line);
+  border-left: 2px solid var(--line-strong);
   border-radius: var(--radius);
   cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
 }
 
 .entry:hover,
-.entry:focus-visible { border-color: var(--accent); }
+.entry:focus-visible {
+  background: var(--raised);
+  border-color: var(--silver);
+}
 
 .entry h3 {
   margin: 0;
-  font: 700 1.25rem/1.2 "Cormorant Garamond", Georgia, serif;
+  font: 600 1.05rem/1.25 var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--silver-bright);
 }
 
 .entry .brief {
@@ -102,8 +93,9 @@
   content: attr(data-meta);
   margin-top: auto;
   padding-top: 0.5rem;
-  font-size: 0.78rem;
-  color: var(--accent-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--silver-dim);
 }
 
 .empty {
@@ -112,20 +104,14 @@
   color: var(--muted);
 }
 
-/* ---------- Dialog (the shared dialog styles are in base.css) ---------- */
-
-.eyebrow {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-}
+/* ---------- Dialog ---------- */
 
 .dialog-meta {
   justify-self: start;
   padding: 0.1rem 0.7rem;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   background: var(--raised);
+  border: 1px solid var(--line-strong);
   border-radius: 99px;
 }
 

@@ -1,22 +1,5 @@
 /* Page styles for roster.html. Shared styles live in base.css. */
 
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 1.25rem;
-}
-
-.page-head h1 {
-  margin: 0 0 0.3rem;
-  font: 700 2.6rem/1.1 "Cormorant Garamond", Georgia, serif;
-}
-
-.page-head p {
-  max-width: 65ch;
-  margin: 0;
-  color: var(--muted);
-}
-
 /* ---------- Toolbar and messages ---------- */
 
 .toolbar {
@@ -32,18 +15,16 @@
   max-width: 380px;
 }
 
-.count {
-  margin-left: auto;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
+.count { margin-left: auto; }
 
 .announce {
   min-height: 1.4em;
   margin: 0 0 0.6rem;
   font-size: 0.9rem;
-  color: var(--accent-soft);
+  color: var(--silver);
 }
+
+.announce.error { color: var(--danger); }
 
 .state {
   padding: 2.5rem 1rem;
@@ -74,9 +55,10 @@
   width: 64px;
   height: 80px;
   overflow: hidden;
-  font: 700 2rem "Cormorant Garamond", serif;
-  color: var(--muted);
+  font: 700 1.8rem var(--font-display);
+  color: var(--silver-dim);
   background: var(--field);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
 }
 
@@ -91,27 +73,34 @@
 .name {
   display: block;
   overflow: hidden;
-  font: 700 1.4rem/1.2 "Cormorant Garamond", Georgia, serif;
-  color: var(--ink);
+  font: 600 1.15rem/1.3 var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--silver-bright);
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.name:hover { color: var(--accent-soft); }
+.name:hover { color: #fff; }
 
 .subtitle,
 .meta {
   margin: 0.15rem 0 0;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--muted);
+}
+
+.subtitle {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .issues {
   margin-left: 0.4rem;
   padding: 0.05rem 0.6rem;
-  color: var(--ink);
-  background: var(--accent);
+  font-size: 0.8rem;
+  color: var(--danger);
+  border: 1px solid var(--danger);
   border-radius: 99px;
 }
 
@@ -121,15 +110,7 @@
   gap: 0.5rem;
 }
 
-.row-actions .button { text-decoration: none; }
-
 .delete:hover {
-  color: var(--accent-soft);
-  border-color: var(--accent);
-}
-
-.error {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--accent-soft);
+  color: var(--danger);
+  border-color: var(--danger);
 }

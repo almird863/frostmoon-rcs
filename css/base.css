@@ -1,37 +1,115 @@
+/* Shared styles for every page: colors, type, top bar, buttons, fields, cards and dialogs. */
+
 :root {
   color-scheme: dark;
+  accent-color: var(--silver);
 
-  /* Palette: #4C1010, #D9D9D9, #CC1919, plus darker and lighter shades of them */
-  --bg: #150404;
-  --panel: #260909;
-  --raised: #4C1010;
-  --field: #150404;
-  --line: #6e2222;
-  --ink: #D9D9D9;
-  --muted: #b9a2a2;
-  --accent: #CC1919;
-  --accent-soft: #f08a8a;  /* lighter red for small text, which needs more contrast */
-  --radius: 6px;
+  /* Surfaces, darkest to lightest */
+  --bg: #07080a;
+  --field: #0a0c0f;
+  --panel: #0f1115;
+  --raised: #171b21;
+
+  /* Lines */
+  --line: #262b33;
+  --line-strong: #444b57;
+
+  /* Text */
+  --ink: #e9ebef;
+  --muted: #98a0ab;
+
+  /* Silver */
+  --silver: #c3c9d2;
+  --silver-bright: #f0f2f5;
+  --silver-dim: #7f8793;
+  --metal: linear-gradient(180deg, #f4f6f9 0%, #c3c9d2 55%, #9ea6b2 100%);
+
+  /* Status colors. Red is kept for errors only. */
+  --danger: #ee7b77;
+  --hp: linear-gradient(90deg, #278d4b, #63d985);
+  --sp: linear-gradient(90deg, #2459c0, #5ba6ff);
+
+  --font-display: Cinzel, Georgia, "Times New Roman", serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 4px;
+  --radius-lg: 8px;
 }
 
 * { box-sizing: border-box; }
 
-/* Without this, display rules on .field and .life-row would override the hidden attribute */
+/* Without this, display rules on classes like .field would override the hidden attribute */
 [hidden] { display: none !important; }
 
 body {
   margin: 0;
-  background: radial-gradient(1200px 500px at 80% -10%, #4C1010 0, transparent 60%), var(--bg);
   color: var(--ink);
-  font: 400 15px/1.5 Figtree, system-ui, sans-serif;
+  font: 400 15px/1.55 var(--font-body);
+  background:
+    radial-gradient(900px 420px at 50% -12%, rgba(195, 201, 210, 0.1), transparent 70%),
+    var(--bg);
 }
 
+a { color: var(--silver); }
+a:hover { color: var(--silver-bright); }
+
+b,
+th { font-weight: 600; }
+
+/* ---------- Headings ---------- */
+
 h2 {
-  margin: 0 0 0.6rem;
-  padding-bottom: 0.3rem;
-  font: 700 1.5rem/1.2 "Cormorant Garamond", Georgia, serif;
-  color: var(--ink);
-  border-bottom: 2px solid var(--accent);
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.5rem;
+  font: 600 1.25rem/1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--silver-bright);
+  background: linear-gradient(90deg, var(--silver-dim), transparent) bottom / 100% 1px no-repeat;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+
+.page-head h1 {
+  margin: 0 0 0.3rem;
+  font: 700 2.2rem/1.15 var(--font-display);
+  letter-spacing: 0.05em;
+  color: var(--silver-bright);
+}
+
+.page-head p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.note {
+  max-width: 70ch;
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.count {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
 }
 
 /* ---------- Top bar ---------- */
@@ -43,35 +121,42 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.6rem 1.8rem;
   padding: 0.7rem 1.25rem;
-  background: rgba(21, 4, 4, 0.9);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(6px);
+  background: rgba(7, 8, 10, 0.92);
+  border-bottom: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px);
 }
 
 .brand {
-  font: 700 1.6rem "Cormorant Garamond", serif;
-  color: var(--ink);
+  font: 700 1.35rem var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
+  color: var(--silver-bright);
 }
 
 .topbar nav {
   display: flex;
   flex: 1;
-  gap: 1rem;
+  gap: 1.3rem;
 }
 
 .topbar nav a {
   padding: 0.2rem 0;
-  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   text-decoration: none;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
 }
 
-.topbar nav a:hover,
+.topbar nav a:hover { color: var(--silver-bright); }
+
 .topbar nav a[aria-current] {
-  color: var(--ink);
-  border-bottom: 2px solid var(--accent);
+  color: var(--silver-bright);
+  border-bottom-color: var(--silver);
 }
 
 .actions {
@@ -83,95 +168,119 @@ h2 {
 #status {
   min-width: 7rem;
   text-align: right;
-  font-size: 0.85rem;
-  color: var(--accent-soft);
+  font-size: 0.82rem;
+  color: var(--silver-dim);
 }
 
-/* ---------- Controls ---------- */
+/* ---------- Buttons ---------- */
 
 button,
 .button {
-  padding: 0.35rem 0.8rem;
+  padding: 0.4rem 0.9rem;
   font: inherit;
+  font-size: 0.9rem;
   color: var(--ink);
   background: var(--raised);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, filter 0.15s;
 }
 
 button:hover,
-.button:hover { border-color: var(--accent); }
+.button:hover {
+  color: var(--silver-bright);
+  border-color: var(--silver);
+}
 
-a.button { text-decoration: none; }
+a.button {
+  display: inline-block;
+  text-decoration: none;
+}
 
+/* The main action on a page: a brushed silver plate with dark text */
 .primary {
   font-weight: 600;
-  color: var(--ink);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: #0a0b0d;
+  background: var(--metal);
+  border-color: #dfe3e9;
 }
+
+.primary:hover {
+  color: #0a0b0d;
+  border-color: #fff;
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--silver-bright);
+  outline-offset: 2px;
+}
+
+/* ---------- Fields ---------- */
 
 input,
 select,
 textarea {
   width: 100%;
-  padding: 0.4rem 0.55rem;
+  padding: 0.45rem 0.6rem;
   font: inherit;
   color: var(--ink);
   background: var(--field);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--silver);
+  box-shadow: 0 0 0 1px var(--silver);
 }
 
 textarea { resize: vertical; }
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
+::placeholder { color: var(--silver-dim); }
 
 .field {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-bottom: 0.6rem;
-  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
-.note {
-  max-width: 70ch;
-  margin: 0.2rem 0 0.7rem;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-/* ---------- Shared panel ---------- */
+/* ---------- Cards ---------- */
 
 .card {
+  padding: 1.1rem 1.25rem;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-@media (max-width: 860px) {
-  .topbar { position: static; }
-}
-
-/* ---------- Dialog ---------- */
+/* ---------- Dialogs ---------- */
 
 dialog {
   width: min(640px, 92vw);
   padding: 0;
   color: var(--ink);
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
 }
 
-dialog::backdrop { background: rgba(10, 0, 0, 0.75); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
 
 .dialog-body {
   display: grid;
@@ -184,14 +293,17 @@ dialog::backdrop { background: rgba(10, 0, 0, 0.75); }
 dialog h2 {
   margin: 0;
   padding: 0;
-  font-size: 2rem;
-  border: 0;
+  font-size: 1.6rem;
+  background: none;
 }
-
 
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.6rem;
   margin-top: 0.4rem;
+}
+
+@media (max-width: 860px) {
+  .topbar { position: static; }
 }

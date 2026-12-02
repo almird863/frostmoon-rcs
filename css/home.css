@@ -20,23 +20,22 @@
   padding: 4rem 1.25rem 2rem;
 }
 
-.eyebrow {
-  margin: 0 0 0.4rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-}
-
+/* The title is filled with the silver plate gradient */
 .hero h1 {
   margin: 0;
-  font: 700 clamp(3.5rem, 9vw, 6rem)/1 "Cormorant Garamond", Georgia, serif;
+  font: 700 clamp(2.8rem, 8vw, 5rem)/1.05 var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--silver);
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .tagline {
   max-width: 48ch;
   margin: 1rem 0 1.5rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--muted);
 }
 
@@ -51,10 +50,7 @@
   gap: 0.7rem;
 }
 
-.cta .button {
-  padding: 0.6rem 1.2rem;
-  text-decoration: none;
-}
+.cta .button { padding: 0.6rem 1.3rem; }
 
 .button.ghost {
   background: none;
@@ -62,20 +58,20 @@
   color: var(--muted);
 }
 
-.button.ghost:hover { color: var(--ink); }
+.button.ghost:hover { color: var(--silver-bright); }
 
-/* A moon drawn with gradients only, so there is no image to load */
+/* A silver moon drawn with gradients only, so there is no image to load */
 .moon {
   justify-self: center;
   width: min(100%, 300px);
   aspect-ratio: 1;
   background:
-    radial-gradient(circle at 62% 66%, rgba(76, 16, 16, 0.35) 0 9%, transparent 10%),
-    radial-gradient(circle at 34% 40%, rgba(76, 16, 16, 0.3) 0 13%, transparent 14%),
-    radial-gradient(circle at 70% 30%, rgba(76, 16, 16, 0.25) 0 6%, transparent 7%),
-    radial-gradient(circle at 35% 30%, #ececec, #D9D9D9 40%, #8f7f7f 80%, #4C1010);
+    radial-gradient(circle at 62% 66%, rgba(20, 22, 26, 0.3) 0 9%, transparent 10%),
+    radial-gradient(circle at 34% 40%, rgba(20, 22, 26, 0.26) 0 13%, transparent 14%),
+    radial-gradient(circle at 70% 30%, rgba(20, 22, 26, 0.22) 0 6%, transparent 7%),
+    radial-gradient(circle at 35% 30%, #fbfcfd, #c3c9d2 42%, #6b7380 78%, #22262d);
   border-radius: 50%;
-  box-shadow: 0 0 90px 12px rgba(204, 25, 25, 0.35);
+  box-shadow: 0 0 90px 10px rgba(195, 201, 210, 0.2);
 }
 
 /* ---------- Continue ---------- */
@@ -93,12 +89,15 @@
   padding: 0.6rem;
   color: var(--ink);
   text-decoration: none;
-  background: var(--raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
-.recent a:hover { border-color: var(--accent); }
+.recent a:hover {
+  background: var(--raised);
+  border-color: var(--silver);
+}
 
 .recent .thumb {
   flex: none;
@@ -107,10 +106,11 @@
   width: 48px;
   height: 60px;
   overflow: hidden;
-  font: 700 1.5rem "Cormorant Garamond", serif;
-  color: var(--muted);
+  font: 700 1.3rem var(--font-display);
+  color: var(--silver-dim);
   background: var(--field);
-  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
 }
 
 .recent .thumb img {
@@ -142,7 +142,9 @@
 
 .feature h3 {
   margin: 0;
-  font: 700 1.5rem "Cormorant Garamond", Georgia, serif;
+  font: 600 1.15rem var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--silver-bright);
 }
 
 .feature p {
@@ -153,17 +155,10 @@
 .feature a {
   margin-top: auto;
   padding-top: 0.5rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent-soft);
-}
-
-.badge {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 0.1rem 0.7rem;
-  font-size: 0.82rem;
-  background: var(--raised);
-  border-radius: 99px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ---------- Steps ---------- */
@@ -183,18 +178,20 @@
   padding: 1rem;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-top: 2px solid var(--silver-dim);
+  border-radius: var(--radius);
 }
 
 .steps li::before {
-  content: counter(step);
-  font: 700 2.4rem/1 "Cormorant Garamond", serif;
-  color: var(--accent);
+  content: counter(step, decimal-leading-zero);
+  font: 700 1.8rem/1 var(--font-display);
+  color: var(--silver-dim);
 }
 
 .steps h3 {
-  margin: 0.3rem 0;
-  font-size: 1.05rem;
+  margin: 0.4rem 0 0.3rem;
+  font-size: 1rem;
+  color: var(--silver-bright);
 }
 
 .steps p {
@@ -217,14 +214,21 @@
   align-items: center;
   padding: 1rem;
   background: var(--raised);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
 
 .fact b {
-  font: 700 2.6rem/1 "Cormorant Garamond", serif;
+  font: 700 2.4rem/1.1 var(--font-display);
+  color: var(--silver-bright);
 }
 
-.fact span { color: var(--muted); }
+.fact span {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 /* ---------- Footer ---------- */
 
@@ -232,7 +236,7 @@
   padding: 1.5rem 1.25rem;
   text-align: center;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--silver-dim);
   border-top: 1px solid var(--line);
 }
 
